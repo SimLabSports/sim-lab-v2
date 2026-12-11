@@ -60,3 +60,13 @@ Use the existing `/admin` sign-in, then same-origin owner requests. Server crede
 Owner action: review this Preview/PR and obtain written clarification from the existing providers for dated player-history fields and storage/display permissions where your current plan documentation is unclear. Do not purchase another key solely to change the alignment count. The owner subsequently authorized the limited research-only application upgrade to go live. No green approval is authorized by that deployment request.
 
 Final application Preview: https://sim-lab-v2-d3yg68rbv-sim-lab-sports-projects.vercel.app (Vercel authentication protected). Browser inspection of this Preview stopped at Vercel login; authenticated CLI/API tests succeeded. Existing CSS was not redesigned.
+
+## Live release verification
+
+Owner-authorized production deployment completed December 11, 2026: https://sim-lab-v2.vercel.app, deployment dpl_Dq9b4APGoQfUGzD9Le1jZ2xGirjk, source commit 7b5e8124ec5d321cc7e610eb3588faea6a27d97f. This is a limited research/analysis upgrade; it does not certify any missing model or approval.
+
+Live markets, GCM request, persisted assessment readback and quote-history endpoints returned HTTP 200. The tested NBA response had the three new perspective names, two AI side assessments and 127 source evidence items. It persisted assessment 5147a5c8-e1ce-49bc-a2a3-0ca75d0887c3 in the production namespace; observed quote history contained 19 bookmaker histories. The Preview-only verification endpoint correctly returned 403 in production. No additional AI attempt was needed because the existing fresh grounded result was reused.
+
+The live Board and NBA Matchup/Analysis screens were inspected in the browser. Branding, stadium imagery, real team logos and premium panel layout remain intact. Eighteen eligible books contributed to the displayed NBA market reference; it remained unqualified pending settlement review. Team patterns remained descriptive and GCM displayed RESEARCH LEAN with its explicit missing gates. No 2/3 or 3/3 is claimed. Protected Preview browser login did not block this subsequent production UI review.
+
+The draft PR remains open for review and remaining analytical work; main has not been merged. Production currently runs the explicitly authorized development-branch release. A future deployment from older main would replace it, so future releases must use the verified upgrade branch or an approved merge containing it.
