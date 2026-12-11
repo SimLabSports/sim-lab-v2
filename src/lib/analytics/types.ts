@@ -1,0 +1,8 @@
+export type SignalState='QUALIFIED'|'DESCRIPTIVE'|'INCOMPLETE'|'OPPOSES'|'STALE'|'ERROR';
+export type AlignmentClass='FULL_ALIGNMENT'|'CONDITIONAL_ALIGNMENT'|'INSUFFICIENT_ALIGNMENT'|'NO_ALIGNMENT';
+export type AnalyticsSignal={key:'market'|'pattern'|'method';name:string;selection:string|null;available:boolean;stale:boolean;source:string;detail:string;statisticallyValidated?:boolean;modelId?:string|null;expiresAt?:string|null};
+export type PatternObservation={eventId:string;entityId:string;entity:string;sport:string;market:string;value:number;startedAt:string;settledAt:string;observedAt:string;sourceUrl:string;homeAway?:'home'|'away';opponent?:string;season?:string;minutes?:number;usage?:number;role?:string;injuryContext?:string};
+export type FrozenPatternRule={kind:'FROZEN_BINARY_CONTEXT';period:number;prior:number;shrinkage:number;contexts:Record<string,{n:number;hits:number}>;calibration:{intercept:number;slope:number};minimumProbability:number};
+export type PatternReview={predictor?:FrozenPatternRule;id:string;modelId:string;sport:string;market:string;entityScope:'PLAYER'|'TEAM';line:number|null;selectionRule:string;trainedBefore:string;calibratedBefore:string;holdoutThrough:string;expiresAt:string;trainingSamples:number;holdoutSamples:number;brier:number;baselineBrier:number;logLoss:number;baselineLogLoss:number;incrementalEvidence:boolean;sourceUrl:string};
+export type PaperOutcome='HIT'|'MISS'|'PUSH'|'VOID';
+export type PaperSettlement={assessmentId:string;outcome:PaperOutcome;settledAt:string;sourceUrl:string;actualValue:number|null;closingPrice:number|null;closingLine:number|null;closingObservedAt:string|null;resultEventId:string;resultMarket:string;resultLine:number|null;resultEntityId:string|null;reason:string};

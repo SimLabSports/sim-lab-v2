@@ -1,10 +1,12 @@
+import {calculateMarketConsensus} from './analytics/market-consensus.ts';
+import {combineAlignment} from './analytics/patterns.ts';
 export type MarketKey = 'h2h' | 'spreads' | 'totals' | 'outrights';
 export type Outcome = { name: string; price: number; point?: number; description?: string };
-export type Market = { key: string; last_update?: string; outcomes: Outcome[] };
-export type Bookmaker = { key: string; title: string; last_update?: string; markets: Market[] };
-export type Perspective={key:string;name:string;selection:string|null;available:boolean;stale:boolean;source:string;detail:string};
-export type LiveEvaluation={perspectives:Perspective[];selection:string|null;updated:string|undefined;stale:boolean;implied:number|null;evaluated:number;aligned:boolean;status:string;experts?:import('./research-types').ExpertConsensus;gcm?:import('./research-types').GcmEvaluation|null;probability?:number|null;edgePp?:number|null;candidateStatus?:string};
-export type MarketEvent = { id: string; sport_key: string; sport_title: string; commence_time: string; home_team: string | null; away_team: string | null; bookmakers: Bookmaker[]; intelligence?:Partial<Record<MarketKey,LiveEvaluation>> };
+export type Market = { settlementClass?:string;settlementSourceUrl?:string; key: string; last_update?: string; outcomes: Outcome[] };
+export type Bookmaker = { provider?:'The Odds API'|'BettingPros'; key: string; title: string; last_update?: string; markets: Market[] };
+export type Perspective={statisticallyValidated?:boolean;modelId?:string|null;expiresAt?:string|null;key:string;name:string;selection:string|null;available:boolean;stale:boolean;source:string;detail:string};
+export type LiveEvaluation={schemaVersion?:string;alignmentClass?:import('./analytics/types').AlignmentClass;alignmentQualified?:boolean;alignmentReason?:string;missingPerspectives?:string[];opposingPerspectives?:string[];materialRisk?:boolean;riskClear?:boolean;fanaticsSelection?:string|null;marketConsensus?:import('./analytics/market-consensus').ConsensusPreview;pattern?:ReturnType<typeof import('./analytics/team-patterns').teamPatternAlignment>;uncertainty?:import('./gcm/decision-types').CalibrationBand|null;computedAt?:string;tracking?:{id?:string;inserted:boolean;error?:string};perspectives:Perspective[];selection:string|null;updated:string|undefined;stale:boolean;implied:number|null;evaluated:number;aligned:boolean;status:string;experts?:import('./research-types').ExpertConsensus;gcm?:import('./research-types').GcmEvaluation|null;probability?:number|null;edgePp?:number|null;candidateStatus?:string};
+export type MarketEvent = { marketConsensusPreview?:Partial<Record<MarketKey,import('./gcm/alignment-v2').ConsensusPreview>>; id: string; sport_key: string; sport_title: string; commence_time: string; home_team: string | null; away_team: string | null; bookmakers: Bookmaker[]; intelligence?:Partial<Record<MarketKey,LiveEvaluation>> };
 export type SportFeed = { key: string; title: string; group: string; description: string; hasOutrights: boolean; fetchedAt: string | null; error: string | null; events: MarketEvent[] };
 export type MarketSnapshot = { source: string; bookmaker: string; capturedAt: string; sports: SportFeed[] };
 export type MarketResponse = MarketSnapshot & { refreshMode: 'connector-snapshot' | 'automatic'; refreshIntervalSeconds: number | null; refreshError: string | null };
@@ -57,28 +59,16 @@ export function hasVerifiedAlignment(perspectives: {selection: string | null; av
 }
 
 export function evaluateMarketAlignment(event:MarketEvent,key:MarketKey='h2h',now=Date.now()):LiveEvaluation {
-  const published=event.intelligence?.[key];
-  if(published){
-    const stale=isStale(published.updated,now);
-    let gcm=published.gcm;
-    if(gcm?.approval?.approved&&(stale||now>=Date.parse(gcm.approval.expiresAt)||now>=Date.parse(gcm.expiresAt))){
-      const reason='GCM approval freshness expired or the market quote is stale. Refresh before treating this as official approval.';
-      gcm={...gcm,status:'INCOMPLETE',eligibleForAlignment:false,eligibleForFeatured:false,probability:null,edgePp:null,uncertainty:null,explanation:reason,approval:{...gcm.approval,approved:false,status:'INCOMPLETE',grade:null,category:null,reasons:[reason],candidates:gcm.approval.candidates.map(c=>({...c,approved:false,status:'INCOMPLETE',grade:null,category:null,gates:[...c.gates,{key:'expired',status:'MISSING',reason}],reasons:[reason]}))}};
-    }
-    const perspectives=published.perspectives.map(p=>({...p,available:p.key==='method'?p.available&&gcm?.status==='APPROVED'&&gcm.approval?.approved===true:p.available,stale:p.key==='market'?stale:p.key==='expert'?p.stale||now>=Date.parse(event.commence_time)||!!published.experts?.sources.some(source=>now>=Date.parse(source.expiresAt)):p.stale||!!gcm&&now>=Date.parse(gcm.approval?.expiresAt??gcm.expiresAt)}));
-    const metricsFresh=!stale&&!!gcm&&now<Date.parse(gcm.approval?.expiresAt??gcm.expiresAt)&&now<Date.parse(gcm.expiresAt)&&(gcm.input.phase==='LIVE'||now<Date.parse(event.commence_time));
-    return {...published,gcm,stale,perspectives,probability:metricsFresh?published.probability??null:null,edgePp:metricsFresh?published.edgePp??null:null,evaluated:perspectives.filter(p=>p.available&&!p.stale&&!!published.selection&&p.selection===published.selection).length,status:perspectives.every(p=>p.available&&!p.stale)?'EVALUATED':'INCOMPLETE',aligned:hasVerifiedAlignment(perspectives)};
-  }
-  const market=getMarket(event,key);
-  const selection=marketFavorite(market);
-  const updated=market?.last_update||getBook(event)?.last_update;
-  const stale=isStale(updated,now);
-  const price=market?.outcomes.find(outcome=>outcome.name===selection)?.price;
-  const perspectives=[
-    {key:'market',name:'Market Favorite',selection,available:!!selection,stale,source:'Fanatics via The Odds API',detail:selection?`Lowest-priced ${key==='outrights'?'futures':'moneyline'} selection. ${stale?'The original quote is stale and cannot count toward alignment.':'The source quote is within the freshness window.'}`:['spreads','totals'].includes(key)?'A spread or total is a separate market. Moneyline agreement cannot be carried over to it.':'No valid market favorite in the fetched prices.'},
-    {key:'expert',name:'Expert Consensus',selection:null,available:false,stale:false,source:'Independent source pending',detail:'No verified analyst or independent model opinion is connected for this event. This check stays unevaluated.'},
-    {key:'method',name:'The Green Check Method',selection:null,available:false,stale:false,source:'Statistical evaluation pending',detail:'Performance, form, injuries, and sport-specific metrics have not been evaluated by a validated model. This check stays unevaluated.'},
-  ];
-  const verified=perspectives.filter(item=>item.available&&!item.stale);
-  return {perspectives,selection,updated,stale,implied:price===undefined?null:impliedProbability(price),evaluated:verified.length,aligned:hasVerifiedAlignment(perspectives),status:verified.length===3?'Evaluated':selection&&stale?'Stale market':'INCOMPLETE'};
+ const published=event.intelligence?.[key];const market=getMarket(event,key),updated=market?.last_update??getBook(event)?.last_update,stale=isStale(updated,now);
+ if(published?.schemaVersion==='simlab-analytics-2'){
+  let gcm=published.gcm;
+  if(gcm?.approval?.approved&&(stale||now>=Date.parse(gcm.approval.expiresAt)||now>=Date.parse(gcm.expiresAt))){const reason='GCM approval expired or the Fanatics execution quote is stale.';gcm={...gcm,status:'INCOMPLETE',eligibleForAlignment:false,probability:null,edgePp:null,uncertainty:null,approval:{...gcm.approval,approved:false,status:'INCOMPLETE',grade:null,category:null,reasons:[reason]}};}
+  const perspectives=published.perspectives.filter(p=>['market','pattern','method'].includes(p.key)).map(p=>({...p,available:p.key==='method'?p.available&&gcm?.status==='APPROVED'&&gcm.approval?.approved===true:p.available,stale:p.stale||!!p.expiresAt&&now>=Date.parse(p.expiresAt)||now>=Date.parse(event.commence_time)}));
+  const alignment=combineAlignment(perspectives as import('./analytics/types').AnalyticsSignal[],{riskClear:published.riskClear===true&&!stale,materialRisk:published.materialRisk===true,now});
+  const metricsFresh=!stale&&!!gcm&&now<Date.parse(gcm.expiresAt)&&now<Date.parse(event.commence_time);
+  return {...published,gcm,stale,perspectives,probability:metricsFresh?published.probability??null:null,edgePp:metricsFresh?published.edgePp??null:null,evaluated:alignment.count,aligned:alignment.qualified&&alignment.count===3,status:alignment.classification,alignmentClass:alignment.classification as import('./analytics/types').AlignmentClass,alignmentQualified:alignment.qualified,alignmentReason:alignment.reason,missingPerspectives:alignment.missing,opposingPerspectives:alignment.opposing};
+ }
+ const consensus=event.marketConsensusPreview?.[key]??calculateMarketConsensus(event,key,now,{requireReviewedSettlement:true});const selection=consensus.selection??marketFavorite(market);const price=market?.outcomes.find(o=>o.name===selection)?.price;
+ const perspectives=[{key:'market',name:'Market Consensus',selection:consensus.selection,available:consensus.qualified,stale:!consensus.oldestQuoteAt||isStale(consensus.oldestQuoteAt,now),source:consensus.books.length+' comparable sportsbooks',detail:consensus.reason},{key:'pattern',name:'Pattern Alignment',selection:null,available:false,stale:false,source:'PPR / TPR',detail:'Verified dated history and reviewed incremental pattern validation are required.'},{key:'method',name:'Green Check Alignment',selection:null,available:false,stale:false,source:'Independent GCM',detail:'No current approved independent GCM assessment is stored.'}];
+ const count=perspectives.filter(p=>p.available&&!p.stale).length;return {schemaVersion:'simlab-analytics-2',perspectives,selection,updated,stale,implied:price===undefined?null:impliedProbability(price),marketConsensus:consensus,evaluated:count,aligned:false,status:count?'INSUFFICIENT_ALIGNMENT':'NO_ALIGNMENT',alignmentClass:count?'INSUFFICIENT_ALIGNMENT':'NO_ALIGNMENT',alignmentQualified:false};
 }
