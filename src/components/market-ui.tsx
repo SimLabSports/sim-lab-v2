@@ -48,7 +48,7 @@ export function AlignmentInspector({event,marketKey='h2h',large=false}:{event:Ma
   return <>
     <button className={`alignment-trigger ${large?'alignment-trigger-large':''}`} onClick={()=>{dialog.current?.showModal();}} aria-label={`Inspect alignment for ${eventTitle(event)}`}>
       <span className="source-checks">{evaluation.perspectives.map(p=><span key={p.key} className={p.available?(p.stale?'source-stale':p.selection===evaluation.selection?'available':''):''}>{p.available&&!p.stale&&p.selection===evaluation.selection?<Check size={large?21:13} strokeWidth={3}/>:<Minus size={large?19:12}/>}</span>)}</span>
-      <span className="alignment-count">{evaluation.evaluated}/3 <span>{evaluation.status==='INCOMPLETE'?'incomplete':'agree'}</span></span>
+      <span className="alignment-count">{evaluation.evaluated}/3 <span>{evaluation.alignmentQualified?'qualified':'incomplete'}</span></span>
     </button>
     <dialog ref={dialog} className="alignment-dialog" onClick={event=>{if(event.target===event.currentTarget)dialog.current?.close();}} aria-labelledby={`alignment-title-${event.id}-${marketKey}`}>
       <div className="alignment-dialog-heading"><span className="eyebrow">THE TRIPLE GREEN CHECK</span><button className="icon-button" onClick={()=>dialog.current?.close()} aria-label="Close alignment"><X size={18}/></button></div>
@@ -59,7 +59,7 @@ export function AlignmentInspector({event,marketKey='h2h',large=false}:{event:Ma
       {evaluation.experts?.sources.map(source=><p className="alignment-event-name" key={source.id}><a href={source.sourceUrl} target="_blank" rel="noopener noreferrer">{source.analystName} · {source.sourceName}</a><br/>{source.selection} · {formatUpdated(source.publishedAt)} · Curated verified source</p>)}
       {evaluation.gcm?.factors.map((factor,index)=><p className="alignment-event-name" key={index}>{factor.text} {factor.evidenceIds.map(id=>{const evidence=evaluation.gcm?.input.evidence.find(item=>item.id===id);return evidence?<a key={id} href={evidence.sourceUrl} target="_blank" rel="noopener noreferrer">[{id}]</a>:null;})}</p>)}
       {evaluation.gcm?.risks.map((risk,index)=><p className="alignment-event-name" key={`risk-${index}`}>{risk}</p>)}
-      <div className="alignment-dialog-result"><ShieldCheck size={23}/><div><strong>{evaluation.aligned?'3 / 3 verified agreement':`${evaluation.evaluated} / 3 perspectives agree`}</strong><p>{evaluation.aligned?'Agreement does not establish profitability. Consider the price, uncertainty, and input quality.':'A Triple Green Check requires three fresh, independent evaluations favoring the same selection. Missing inputs do not count as agreement.'}</p></div></div>
+      <div className="alignment-dialog-result"><ShieldCheck size={23}/><div><strong>{evaluation.aligned?'3 / 3 full alignment':`${evaluation.evaluated} / 3 · ${evaluation.alignmentClass?.replaceAll('_',' ')??'INCOMPLETE'}`}</strong><p>{evaluation.aligned?'Agreement does not establish profitability. Consider the price, uncertainty, and input quality.':'A Triple Green Check requires three fresh, independent evaluations favoring the same selection. Missing inputs do not count as agreement. Conditional 2/3 also requires validated statistics and clear material-risk gates.'}</p></div></div>
       <div className="alignment-dialog-foot"><Clock3 size={13}/><span>Source freshness and agreement are checked when this view is rendered.</span></div>
     </dialog>
   </>;

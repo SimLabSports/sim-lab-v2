@@ -1,3 +1,5 @@
+> Historical implementation/audit record. The current private-development architecture, verification and limitations are in [analytics-v2-upgrade.md](analytics-v2-upgrade.md). Earlier model reviews and provider checks are not renewed by this note.
+
 # MLB scoring-form model v1
 
 This model is a measured scoring-form baseline for MLB full-game winner research. It is not an AI confidence score, expert consensus, player-health model, or prediction for another sport. It does not establish profitability or automatically qualify a green check.

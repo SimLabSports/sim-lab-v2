@@ -39,7 +39,7 @@ test('a missing Fanatics market never substitutes another bookmaker',()=>{
 test('active alignment evaluates real markets without filling missing perspectives',()=>{
   const event={bookmakers:[{key:'fanatics',last_update:'2026-10-19T17:00:00Z',markets:[{key:'h2h',last_update:'2026-10-19T17:00:00Z',outcomes:[{name:'Home',price:-150},{name:'Away',price:130}]}]}]};
   const fresh=evaluateMarketAlignment(event,'h2h',Date.parse('2026-10-19T17:01:00Z'));
-  assert.equal(fresh.evaluated,1);
+  assert.equal(fresh.evaluated,0);
   assert.equal(fresh.selection,'Home');
   assert.equal(fresh.implied,60);
   assert.equal(fresh.aligned,false);
@@ -47,7 +47,7 @@ test('active alignment evaluates real markets without filling missing perspectiv
   assert.equal(fresh.perspectives[2].selection,null);
   const stale=evaluateMarketAlignment(event,'h2h',Date.parse('2026-10-19T17:20:00Z'));
   assert.equal(stale.evaluated,0);
-  assert.equal(stale.status,'Stale market');
+  assert.equal(stale.status,'NO_ALIGNMENT');
   assert.equal(stale.aligned,false);
   const spread=evaluateMarketAlignment(event,'spreads',Date.parse('2026-10-19T17:01:00Z'));
   assert.equal(spread.selection,null);

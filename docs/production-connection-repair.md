@@ -1,3 +1,5 @@
+> Historical implementation/audit record. The current private-development architecture, verification and limitations are in [analytics-v2-upgrade.md](analytics-v2-upgrade.md). Earlier model reviews and provider checks are not renewed by this note.
+
 # Production connection investigation — October 19, 2026
 
 The reported historical ENOTFOUND failure was no longer reproducible when this repair began. Production `/api/connections` returned `connected:true` and `tablesReady:true`, and real expert and GCM read/write operations succeeded. There is no evidence identifying the exact earlier malformed hostname; do not replace the now-working DATABASE_URL based on an assumed region or the older diagnostic.

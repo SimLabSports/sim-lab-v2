@@ -1,3 +1,5 @@
+> Historical implementation/audit record. The current private-development architecture, verification and limitations are in [analytics-v2-upgrade.md](analytics-v2-upgrade.md). Earlier model reviews and provider checks are not renewed by this note.
+
 # Green Check 2.0 — development foundation (December 11, 2026)
 
 Agreed target: Market Consensus + Pattern Alignment + Green Check Alignment; expert opinions are optional, never a required vote. Fanatics remains the execution-price reference, not the sole source of market context. Preserve the existing UI and production infrastructure.

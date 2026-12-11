@@ -3,18 +3,26 @@ import { z } from 'zod';
 import type { MarketEvent, MarketResponse, SportFeed } from './markets';
 import { providerJson, ProviderError } from './server/provider-http';
 import {calculateMarketConsensus} from './gcm/alignment-v2';
+import {sharedProviderFetch} from './analytics/provider-cache';
+import {recordQuotes} from './analytics/storage';
+import {withReviewedMarketScopes} from './analytics/settlement-reviews';
 const TTL=60000;
 const outcomeSchema=z.object({name:z.string(),price:z.number().refine(n=>Math.abs(n)>=100),point:z.number().optional(),description:z.string().optional()});
 const eventSchema=z.object({id:z.string(),sport_key:z.string(),sport_title:z.string(),commence_time:z.string().datetime(),home_team:z.string().nullable(),away_team:z.string().nullable(),bookmakers:z.array(z.object({key:z.string(),title:z.string(),last_update:z.string().optional(),markets:z.array(z.object({key:z.string(),last_update:z.string().optional(),outcomes:z.array(outcomeSchema)}))}))});
 const catalogSchema=z.array(z.object({key:z.string(),title:z.string(),group:z.string(),description:z.string(),has_outrights:z.boolean(),active:z.boolean()}));
 const root=globalThis as typeof globalThis & {simlabLiveFeeds?:Map<string,{feed:SportFeed;expires:number}>};
 const feeds=root.simlabLiveFeeds??=new Map();
+const privateBooks=new Map<string,{books:MarketEvent['bookmakers'];expires:number}>();
+export const sourceBookmakers=(event:MarketEvent)=>{const value=privateBooks.get(event.id);return value&&value.expires>Date.now()?value.books:event.bookmakers;};
 function oddsRequest<T>(pathname:string,parameters:Record<string,string>,validate:(data:unknown)=>T,ttl=TTL):Promise<T>{
  const key=process.env.ODDS_API_KEY;
  if(!key)throw new ProviderError('The Odds API','MISSING_CREDENTIAL','ODDS_API_KEY is not configured on the website server. The ChatGPT connector cannot supply this credential.',503);
- const url=new URL(`https://api.the-odds-api.com/v4/${pathname}`);
- url.searchParams.set('apiKey',key);for(const [name,value]of Object.entries(parameters))url.searchParams.set(name,value);
- return providerJson({provider:'The Odds API',cacheKey:`odds:${pathname}:${JSON.stringify(parameters)}`,url:url.toString(),ttl,validate});
+ const url=new URL(`https://api.the-odds-api.com/v4/${pathname}`);for(const [name,value]of Object.entries(parameters))url.searchParams.set(name,value);
+ const fetchValue=async()=>{const response=await fetch(url,{headers:{'x-api-key':key},cache:'no-store',signal:AbortSignal.timeout(15000)});if(!response.ok)throw new ProviderError('The Odds API',response.status===429?'RATE_LIMIT':'ACCESS_DENIED',`The Odds API returned HTTP ${response.status}; no replacement odds used.`);const value=validate(await response.json());return {value,actualCredits:response.headers.get('x-requests-last')===null?undefined:Number(response.headers.get('x-requests-last')),remainingCredits:response.headers.get('x-requests-remaining')===null?undefined:Number(response.headers.get('x-requests-remaining'))};};
+ if(pathname==='sports')return providerJson({provider:'The Odds API',cacheKey:'odds:v2:catalog',url:url.toString(),headers:{'x-api-key':key},ttl,validate});
+ const credits=pathname.endsWith('/scores')?2:Math.max(1,(parameters.regions?.split(',').length??1)*(parameters.markets?.split(',').length??1));
+ return sharedProviderFetch({provider:'The Odds API',key:pathname+':'+JSON.stringify(parameters),ttlSeconds:Math.ceil(ttl/1000),credits,dailyLimit:Math.min(10000,Math.max(6,Number(process.env.ODDS_DAILY_CREDIT_LIMIT)||180)),load:fetchValue});
+
 }
 export async function getMarketData(sportKey='all'):Promise<MarketResponse>{
  const base:MarketResponse={source:'The Odds API',bookmaker:'fanatics',capturedAt:new Date().toISOString(),sports:[],refreshMode:'automatic',refreshIntervalSeconds:60,refreshError:null};
@@ -33,12 +41,15 @@ export async function getMarketData(sportKey='all'):Promise<MarketResponse>{
    if(current&&current.expires>Date.now())feed=current.feed;
    else if(sportKey!=='all'){
     try{
-     const consensusRegions=process.env.GCM_MARKET_CONSENSUS_REGIONS?.trim();
+     const consensusRegions=process.env.GCM_MARKET_CONSENSUS_REGIONS?.trim()||'us,us2';
+     if(consensusRegions.split(',').some(r=>!['us','us2'].includes(r)))throw Error('Only reviewed US preview regions us,us2 are enabled.');
      const scope:Record<string,string>=consensusRegions?{regions:consensusRegions}:{bookmakers:'fanatics'};
      const events=await oddsRequest(`sports/${encodeURIComponent(item.key)}/odds`,{...scope,markets:item.has_outrights?'outrights':'h2h,spreads,totals',oddsFormat:'american',dateFormat:'iso'},data=>z.array(eventSchema).parse(data));
      // No sportsbook substitution; source timestamps govern individual quote freshness.
      const now=Date.now();
-     feed={...feed,events:events.filter(event=>!consensusRegions||event.bookmakers.some(book=>book.key==='fanatics')).map(event=>({...event,...(consensusRegions?{marketConsensusPreview:{h2h:calculateMarketConsensus(event,'h2h',now),spreads:calculateMarketConsensus(event,'spreads',now),totals:calculateMarketConsensus(event,'totals',now)}}:{}),bookmakers:event.bookmakers.filter(book=>book.key==='fanatics')})) as MarketEvent[],fetchedAt:new Date().toISOString()};
+     const normalized=events.map(event=>withReviewedMarketScopes({...event,bookmakers:event.bookmakers.map(book=>({...book,provider:'The Odds API' as const}))} as MarketEvent,now));
+     for(const event of normalized){privateBooks.set(event.id,{books:event.bookmakers,expires:now+TTL});await recordQuotes(event);}
+     feed={...feed,events:normalized.map(event=>({...event,marketConsensusPreview:{h2h:calculateMarketConsensus(event,'h2h',now,{requireReviewedSettlement:true}),spreads:calculateMarketConsensus(event,'spreads',now,{requireReviewedSettlement:true}),totals:calculateMarketConsensus(event,'totals',now,{requireReviewedSettlement:true})},bookmakers:event.bookmakers.filter(book=>book.key==='fanatics')})),fetchedAt:new Date().toISOString()};
      feeds.set(item.key,{feed,expires:Date.now()+TTL});
     }catch(error){feed.error=error instanceof Error?error.message:'Provider retrieval failed.';base.refreshError=feed.error;}
    }
@@ -59,3 +70,5 @@ export async function getLiveEvent(id:string,sport:string){
  if(!event||!feed)throw new ProviderError('The Odds API','EVENT_NOT_FOUND','This event is no longer offered in the current provider feed.',404);
  return {event,feed,mode:data.refreshMode};
 }
+
+export async function getSettledScores(sport:string){if(!/^[a-z0-9_]+$/.test(sport))throw Error('Invalid sport.');return oddsRequest(`sports/${sport}/scores`,{daysFrom:'3',dateFormat:'iso'},data=>z.array(z.object({id:z.string(),sport_key:z.string(),commence_time:z.string(),home_team:z.string(),away_team:z.string(),completed:z.boolean(),last_update:z.string().nullable(),scores:z.array(z.object({name:z.string(),score:z.string()})).nullable()})).parse(data),600000);}
