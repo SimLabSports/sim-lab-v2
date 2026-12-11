@@ -2,6 +2,7 @@ import 'server-only';
 import { z } from 'zod';
 import type { MarketEvent, MarketResponse, SportFeed } from './markets';
 import { providerJson, ProviderError } from './server/provider-http';
+import {calculateMarketConsensus} from './gcm/alignment-v2';
 const TTL=60000;
 const outcomeSchema=z.object({name:z.string(),price:z.number().refine(n=>Math.abs(n)>=100),point:z.number().optional(),description:z.string().optional()});
 const eventSchema=z.object({id:z.string(),sport_key:z.string(),sport_title:z.string(),commence_time:z.string().datetime(),home_team:z.string().nullable(),away_team:z.string().nullable(),bookmakers:z.array(z.object({key:z.string(),title:z.string(),last_update:z.string().optional(),markets:z.array(z.object({key:z.string(),last_update:z.string().optional(),outcomes:z.array(outcomeSchema)}))}))});
@@ -32,9 +33,12 @@ export async function getMarketData(sportKey='all'):Promise<MarketResponse>{
    if(current&&current.expires>Date.now())feed=current.feed;
    else if(sportKey!=='all'){
     try{
-     const events=await oddsRequest(`sports/${encodeURIComponent(item.key)}/odds`,{bookmakers:'fanatics',markets:item.has_outrights?'outrights':'h2h,spreads,totals',oddsFormat:'american',dateFormat:'iso'},data=>z.array(eventSchema).parse(data));
+     const consensusRegions=process.env.GCM_MARKET_CONSENSUS_REGIONS?.trim();
+     const scope:Record<string,string>=consensusRegions?{regions:consensusRegions}:{bookmakers:'fanatics'};
+     const events=await oddsRequest(`sports/${encodeURIComponent(item.key)}/odds`,{...scope,markets:item.has_outrights?'outrights':'h2h,spreads,totals',oddsFormat:'american',dateFormat:'iso'},data=>z.array(eventSchema).parse(data));
      // No sportsbook substitution; source timestamps govern individual quote freshness.
-     feed={...feed,events:events.map(event=>({...event,bookmakers:event.bookmakers.filter(book=>book.key==='fanatics')})) as MarketEvent[],fetchedAt:new Date().toISOString()};
+     const now=Date.now();
+     feed={...feed,events:events.filter(event=>!consensusRegions||event.bookmakers.some(book=>book.key==='fanatics')).map(event=>({...event,...(consensusRegions?{marketConsensusPreview:{h2h:calculateMarketConsensus(event,'h2h',now),spreads:calculateMarketConsensus(event,'spreads',now),totals:calculateMarketConsensus(event,'totals',now)}}:{}),bookmakers:event.bookmakers.filter(book=>book.key==='fanatics')})) as MarketEvent[],fetchedAt:new Date().toISOString()};
      feeds.set(item.key,{feed,expires:Date.now()+TTL});
     }catch(error){feed.error=error instanceof Error?error.message:'Provider retrieval failed.';base.refreshError=feed.error;}
    }
