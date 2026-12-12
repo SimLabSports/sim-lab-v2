@@ -40,7 +40,7 @@ export async function mlbResearch(event:MarketEvent):Promise<ResearchInput>{
     for(const group of stats.stats)for(const split of group.splits??[])for(const metric of metrics){const value=split.stat[metric];if(typeof value==='number'||typeof value==='string')add(target.name,`${group.group?.displayName??'team'} ${metric}`,value,statsUrl,`season ${season}`);}
    }catch{input.gaps.push(`Current season statistics unavailable for ${target.name}.`);}
    const pitcher=matched.probablePitchers?.[which as 'away'|'home']||matched.teams[which as 'away'|'home'].probablePitcher;
-   if(pitcher)add(target.name,'probable starting pitcher',pitcher.fullName,resource,'upcoming game');
+   if(pitcher){add(target.name,'probable starting pitcher',pitcher.fullName,resource,'upcoming game');input.availabilityFacts=[...(input.availabilityFacts??[]),{eventId:event.id,sport:event.sport_key,team:which==='home'?input.home:input.away,playerId:String(pitcher.id),player:pitcher.fullName,kind:'PITCHER',status:'PROJECTED',sourceUrl:base+resource,observedAt:observedByResource.get(resource)??input.retrievedAt,evidenceId:input.evidence.at(-1)!.id,scope:'EXACT_EVENT'}];}
    else input.gaps.push(`Probable pitcher not verified for ${target.name}.`);
   }));
   const until=Math.min(Date.now(),Date.parse(event.commence_time));const start=dateET(until-30*86400000);const recentUrl=`schedule?sportId=1&startDate=${start}&endDate=${dateET(until)}`;

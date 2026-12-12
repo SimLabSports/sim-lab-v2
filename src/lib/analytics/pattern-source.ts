@@ -5,7 +5,7 @@ import {getStatistics} from '../providers/statistics';
 import {enrichBettingProsHistory} from '../providers/bettingpros-history';
 import type {MarketEvent} from '../markets';
 import type {ResearchInput} from '../research-types';
-const cacheKey=(e:MarketEvent)=>createHash('sha256').update('pra-history-v2:'+JSON.stringify([e.id,e.sport_key,e.commence_time,e.home_team,e.away_team])).digest('hex');
+const cacheKey=(e:MarketEvent)=>createHash('sha256').update('pra-history-v3:'+JSON.stringify([e.id,e.sport_key,e.commence_time,e.home_team,e.away_team])).digest('hex');
 const pending=new Map<string,Promise<ResearchInput>>();
 export async function storedPatternInput(event:MarketEvent){
  try{const result=await database().query<{record:ResearchInput}>('SELECT record FROM analytics_v2_provider_cache WHERE key=$1 AND expires_at>clock_timestamp()',[cacheKey(event)]);return result.rows[0]?.record??null;}catch{return null;}

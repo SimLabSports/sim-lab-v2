@@ -6,10 +6,29 @@ import {greenCheckPerspective} from '../src/lib/analytics/gca.ts';
 import {calculateMarketConsensus} from '../src/lib/analytics/market-consensus.ts';
 import {propAlignment} from '../src/lib/analytics/prop-alignment.ts';
 import {normalizeBettingProsHistory} from '../src/lib/analytics/bettingpros-history.ts';
+import {evaluateAvailability} from '../src/lib/availability.ts';
+import {validatePatternHistory} from '../src/lib/analytics/pattern-validation.ts';
 const now=Date.parse('2026-12-11T18:00:00Z'),at=new Date(now-60000).toISOString(),expires=new Date(now+300000).toISOString();
 const event={id:'unit-event',sport_key:'basketball_nba',home_team:'A',away_team:'B',commence_time:new Date(now+3600000).toISOString(),bookmakers:[]};
 const target=alignmentTarget(event,'h2h');
 const signals=()=>['market','pattern','method'].map(key=>({key,name:key,target,selection:'A',available:true,stale:false,source:'unit fixture',detail:'',expiresAt:expires,statisticallyValidated:key!=='market',modelId:key!=='market'?key+'-independent':null}));
+
+test('availability requires game-specific active coverage and never treats a roster or projected lineup as clearance',()=>{
+ const facts=['A','B'].flatMap(team=>Array.from({length:8},(_,i)=>({eventId:event.id,sport:event.sport_key,team,player:'Player '+i,playerId:String(i),kind:'ROSTER',status:'REPORTED',sourceUrl:'https://example.test/roster',observedAt:at,evidenceId:team+i,scope:'TEAM_ROSTER'})));
+ const input={eventId:event.id,sport:event.sport_key,startTime:event.commence_time,home:'A',away:'B',facts,now};assert.equal(evaluateAvailability(input).status,'INCOMPLETE');assert.ok(evaluateAvailability(input).gates.every(g=>g.status==='UNKNOWN'));
+ const full=['A','B'].flatMap(team=>[...Array.from({length:8},(_,i)=>['GAME_ACTIVE','INJURY','EXPECTED_MINUTES',...(i<5?['LINEUP']:[])].map(kind=>({eventId:event.id,sport:event.sport_key,team,player:'Player '+i,playerId:String(i),kind,status:['INJURY','GAME_ACTIVE'].includes(kind)?'AVAILABLE':'CONFIRMED',value:kind==='EXPECTED_MINUTES'?30:undefined,complete:true,sourceUrl:'https://example.test/exact-game',observedAt:at,evidenceId:team+kind+i,scope:'EXACT_EVENT'}))).flat(),...['START_INTERVAL_HOURS','LINEUP_CHANGE'].map(kind=>({eventId:event.id,sport:event.sport_key,team,kind,status:'CONFIRMED',value:kind==='START_INTERVAL_HOURS'?48:0,sourceUrl:'https://example.test/exact-game',observedAt:at,evidenceId:team+kind,scope:'EXACT_EVENT'}))]);
+ assert.equal(evaluateAvailability({...input,facts:full}).status,'CLEAR');assert.equal(evaluateAvailability({...input,facts:full.map(f=>({...f,observedAt:new Date(now-3600000).toISOString()}))}).status,'INCOMPLETE');
+ const conflict={...full[0],kind:'INJURY',status:'UNAVAILABLE'};assert.equal(evaluateAvailability({...input,facts:[...full,conflict]}).status,'BLOCKED');
+ assert.equal(evaluateAvailability({...input,facts:full.map(f=>f.kind==='LINEUP'?{...f,status:'PROJECTED'}:f)}).gates.find(g=>g.kind==='lineup').status,'UNKNOWN');
+});
+test('hockey and baseball require a confirmed sport-specific starter rather than a generic lineup count',()=>{
+ for(const [sport,count,kind]of [['icehockey_nhl',6,'GOALIE'],['baseball_mlb',9,'PITCHER']]){const facts=['A','B'].flatMap(team=>Array.from({length:count},(_,i)=>({eventId:event.id,sport,team,playerId:String(i),kind:'LINEUP',status:'CONFIRMED',sourceUrl:'https://example.test/lineup',observedAt:at,evidenceId:team+i,scope:'EXACT_EVENT'})));const input={eventId:event.id,sport,startTime:event.commence_time,home:'A',away:'B',facts,now};assert.equal(evaluateAvailability(input).gates[0].status,'UNKNOWN');const specialist=['A','B'].map(team=>({...facts[0],team,kind,status:'CONFIRMED'}));assert.equal(evaluateAvailability({...input,facts:[...facts,...specialist]}).gates[0].status,'CLEAR');}
+});
+test('future outcomes cannot change a frozen pattern model and missing archived prices cannot pass its benchmark gate',()=>{
+ const history=Array.from({length:600},(_,i)=>({eventId:'validation-'+i,entityId:'unit-team',entity:'Unit Team',sport:'basketball_nba',market:'h2h',value:i%4===3?0:1,startedAt:new Date(now-(602-i)*86400000).toISOString(),settledAt:new Date(now-(602-i)*86400000+7200000).toISOString(),observedAt:at,sourceUrl:'https://example.test/completed',availabilityBasis:'OFFICIAL_COMPLETION_BOUND'}));
+ const a=validatePatternHistory(history,.5,'over'),changed=history.map((r,i)=>i>580?{...r,value:1-r.value}:r),b=validatePatternHistory(changed,.5,'over');assert.deepEqual(a.model,b.model);assert.deepEqual(a.predictions.slice(0,90),b.predictions.slice(0,90));assert.equal(a.gates.marketBenchmark,false);assert.equal(a.validationStatus,'REJECTED');
+ const duplicated=history.flatMap(r=>[r,{...r,entityId:'opponent',startedAt:new Date(Date.parse(r.startedAt)+1000).toISOString()}]);assert.throws(()=>validatePatternHistory(duplicated,.5,'over'),/Conflicting start times/);
+});
 
 test('BettingPros historical scores require exact completed participants, outcome and pregame availability',()=>{
  const row={id:10,sport:'NBA',scheduled:'2026-12-01T18:00:00Z',season:2026,status:'closed',home:'A',visitor:'B',participants:[{id:'A',name:'A'},{id:'B',name:'B'}],results:{outcomes:[{label:'event',winner:'A',scores:[{participant:'A',score:110},{participant:'B',score:100}]}]}};

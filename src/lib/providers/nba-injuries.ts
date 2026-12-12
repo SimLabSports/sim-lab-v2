@@ -5,6 +5,7 @@ import {participantKey} from '../event-identity';
 import {easternTimestamp,parseInjuryTable,type PositionedText} from './nba-injury-parser';
 import type {MarketEvent} from '../markets';
 import type {ResearchInput} from '../research-types';
+import {availabilityStatus} from '../availability';
 
 async function latest(season:string){
  const index=`https://official.nba.com/nba-injury-report-${season}-season/`;
@@ -28,6 +29,7 @@ export async function enrichNbaInjuries(event:MarketEvent,input:ResearchInput):P
   result.provider+=' + NBA Official Injury Report';const evidenceIds:string[]=[];
   for(const name of [input.home,input.away]){const entries=matches.filter(r=>key(r.team)===key(name));const submitted=!entries.some(r=>r.status==='NOT_YET_SUBMITTED');
    const id=`nbair${result.evidence.length+1}`;evidenceIds.push(id);result.evidence.push({id,entity:name,metric:'official NBA event injury report',value:submitted?entries.map(r=>`${r.player}: ${r.status}; ${r.reason}`).join(' | '):'NOT YET SUBMITTED',sourceUrl:report.sourceUrl,observedAt:report.reportedAt,period:`published ${report.reportedAt}; retrieved ${report.retrievedAt}; exact ${date} ${time} matchup; unlisted players are not assumed healthy`});
+   result.availabilityFacts=[...(result.availabilityFacts??[]),...entries.map(r=>({eventId:event.id,sport:event.sport_key,team:name,player:r.player,kind:/suspend/i.test(r.reason)?'SUSPENSION' as const:'INJURY' as const,status:availabilityStatus(r.status),sourceUrl:report.sourceUrl,observedAt:report.retrievedAt,publishedAt:report.reportedAt,evidenceId:id,scope:'EXACT_EVENT' as const,complete:false}))];
    if(!submitted)result.gaps.push(`${name}: official event injury report has not been submitted.`);
    if(entries.some(r=>r.status!=='Available'&&r.status!=='NOT_YET_SUBMITTED'))result.risks.push(`${name}: official NBA report contains unavailable or unresolved participants; minutes restrictions and modeled impact require verification.`);
   }

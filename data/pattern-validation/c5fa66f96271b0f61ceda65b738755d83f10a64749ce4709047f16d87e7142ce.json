@@ -1,0 +1,385 @@
+{
+  "id": "c5fa66f96271b0f61ceda65b738755d83f10a64749ce4709047f16d87e7142ce",
+  "engineVersion": "pra-chronological-2",
+  "inputSha256": "235ebe135bd2398e00090954d42591000d356b2fcf6a2cbe4b725b872bea64c2",
+  "createdAt": "2026-12-12T17:55:58.918Z",
+  "sport": "basketball_nba",
+  "market": "h2h",
+  "line": 0.5,
+  "selectionRule": "EXACT_LINE_OVER",
+  "status": "REJECTED",
+  "reason": "Historical predictive validation rejected: marketBenchmark. No pattern approval is published.",
+  "failedGates": [
+    "marketBenchmark"
+  ],
+  "summary": {
+    "scope": {
+      "sport": "basketball_nba",
+      "market": "h2h",
+      "entityIds": [
+        "team:basketball_nba:atlantahawks",
+        "team:basketball_nba:bostonceltics",
+        "team:basketball_nba:brooklynnets",
+        "team:basketball_nba:charlottehornets",
+        "team:basketball_nba:chicagobulls",
+        "team:basketball_nba:clevelandcavaliers",
+        "team:basketball_nba:dallasmavericks",
+        "team:basketball_nba:denvernuggets",
+        "team:basketball_nba:detroitpistons",
+        "team:basketball_nba:goldenstatewarriors",
+        "team:basketball_nba:houstonrockets",
+        "team:basketball_nba:indianapacers",
+        "team:basketball_nba:laclippers",
+        "team:basketball_nba:losangeleslakers",
+        "team:basketball_nba:memphisgrizzlies",
+        "team:basketball_nba:miamiheat",
+        "team:basketball_nba:milwaukeebucks",
+        "team:basketball_nba:minnesotatimberwolves",
+        "team:basketball_nba:neworleanspelicans",
+        "team:basketball_nba:newyorkknicks",
+        "team:basketball_nba:oklahomacitythunder",
+        "team:basketball_nba:orlandomagic",
+        "team:basketball_nba:philadelphia76ers",
+        "team:basketball_nba:phoenixsuns",
+        "team:basketball_nba:portlandtrailblazers",
+        "team:basketball_nba:sacramentokings",
+        "team:basketball_nba:sanantoniospurs",
+        "team:basketball_nba:torontoraptors",
+        "team:basketball_nba:utahjazz",
+        "team:basketball_nba:washingtonwizards"
+      ],
+      "holdoutIndependentEvents": 1228
+    },
+    "createdAt": "2026-12-12T17:55:58.914Z",
+    "status": "REJECTED",
+    "validationStatus": "REJECTED",
+    "approved": false,
+    "policy": {
+      "minimumIndependentEvents": 500,
+      "minimumTraining": 200,
+      "minimumCalibration": 100,
+      "minimumHoldout": 100,
+      "minimumProbability": 0.55,
+      "minimumContextSample": 20,
+      "minimumCalibrationBin": 50,
+      "maximumCalibrationError": 0.05,
+      "minimumMarketCoverage": 0.8,
+      "minimumStabilityBlocks": 3
+    },
+    "selectionRule": "EXACT_LINE_OVER",
+    "line": 0.5,
+    "period": 4,
+    "counts": {
+      "train": 7350,
+      "calibration": 2434,
+      "holdout": 2456
+    },
+    "independentCounts": {
+      "train": 3675,
+      "calibration": 1217,
+      "holdout": 1228
+    },
+    "cutoffs": {
+      "trainedBefore": "2024-04-14T19:40:15.300Z",
+      "calibratedBefore": "2025-04-13T19:41:27.100Z",
+      "holdoutThrough": "2026-04-13T04:05:51.000Z"
+    },
+    "holdout": {
+      "samples": 2456,
+      "brier": 0.24026922856161734,
+      "logLoss": 0.6733671049826134,
+      "hitRate": 0.5,
+      "classificationAccuracy": 0.5855048859934854
+    },
+    "calibration": {
+      "error": 0.021758231173883133,
+      "bins": [
+        {
+          "low": 0,
+          "high": 0.1,
+          "sample": 0,
+          "rate": 0.5,
+          "meanProbability": null,
+          "wilsonLow": 0,
+          "wilsonHigh": 1
+        },
+        {
+          "low": 0.1,
+          "high": 0.2,
+          "sample": 0,
+          "rate": 0.5,
+          "meanProbability": null,
+          "wilsonLow": 0,
+          "wilsonHigh": 1
+        },
+        {
+          "low": 0.2,
+          "high": 0.3,
+          "sample": 0,
+          "rate": 0.5,
+          "meanProbability": null,
+          "wilsonLow": 0,
+          "wilsonHigh": 1
+        },
+        {
+          "low": 0.3,
+          "high": 0.4,
+          "sample": 277,
+          "rate": 0.2924187725631769,
+          "meanProbability": 0.3309879671152632,
+          "wilsonLow": 0.24198284493353442,
+          "wilsonHigh": 0.3485334538960382
+        },
+        {
+          "low": 0.4,
+          "high": 0.5,
+          "sample": 935,
+          "rate": 0.44919786096256686,
+          "meanProbability": 0.4657240918645593,
+          "wilsonLow": 0.4175873617892865,
+          "wilsonHigh": 0.4812240944928719
+        },
+        {
+          "low": 0.5,
+          "high": 0.6,
+          "sample": 1002,
+          "rate": 0.5708582834331337,
+          "meanProbability": 0.5490084003412438,
+          "wilsonLow": 0.5399986958865926,
+          "wilsonHigh": 0.6011766342359983
+        },
+        {
+          "low": 0.6,
+          "high": 0.7,
+          "sample": 242,
+          "rate": 0.640495867768595,
+          "meanProbability": 0.618144875534329,
+          "wilsonLow": 0.5782770135099098,
+          "wilsonHigh": 0.6983240135349069
+        },
+        {
+          "low": 0.7,
+          "high": 0.8,
+          "sample": 0,
+          "rate": 0.5,
+          "meanProbability": null,
+          "wilsonLow": 0,
+          "wilsonHigh": 1
+        },
+        {
+          "low": 0.8,
+          "high": 0.9,
+          "sample": 0,
+          "rate": 0.5,
+          "meanProbability": null,
+          "wilsonLow": 0,
+          "wilsonHigh": 1
+        },
+        {
+          "low": 0.9,
+          "high": 1,
+          "sample": 0,
+          "rate": 0.5,
+          "meanProbability": null,
+          "wilsonLow": 0,
+          "wilsonHigh": 1
+        }
+      ]
+    },
+    "recentHitRate": 0.5,
+    "stability": [
+      {
+        "from": "2025-04-13T19:41:27.100Z",
+        "through": "2025-12-02T00:42:54.400Z",
+        "samples": 614,
+        "brier": 0.23710927488957526,
+        "logLoss": 0.6670071783230344,
+        "hitRate": 0.5,
+        "classificationAccuracy": 0.5977198697068404,
+        "baselineBrier": 0.25,
+        "improves": true
+      },
+      {
+        "from": "2025-12-02T02:10:18.100Z",
+        "through": "2026-01-17T00:42:17.400Z",
+        "samples": 614,
+        "brier": 0.2497538678862462,
+        "logLoss": 0.6927470282649292,
+        "hitRate": 0.5,
+        "classificationAccuracy": 0.5456026058631922,
+        "baselineBrier": 0.25,
+        "improves": true
+      },
+      {
+        "from": "2026-01-17T02:43:00.700Z",
+        "through": "2026-03-05T00:40:50.400Z",
+        "samples": 614,
+        "brier": 0.2414495167332983,
+        "logLoss": 0.6756388015382679,
+        "hitRate": 0.5,
+        "classificationAccuracy": 0.5716612377850163,
+        "baselineBrier": 0.25,
+        "improves": true
+      },
+      {
+        "from": "2026-03-05T01:11:23.200Z",
+        "through": "2026-04-13T00:43:21.200Z",
+        "samples": 614,
+        "brier": 0.23276425473734685,
+        "logLoss": 0.6580754118042312,
+        "hitRate": 0.5,
+        "classificationAccuracy": 0.6270358306188925,
+        "baselineBrier": 0.25,
+        "improves": true
+      }
+    ],
+    "baselines": {
+      "constant": {
+        "samples": 2456,
+        "brier": 0.25,
+        "logLoss": 0.6931471805599073,
+        "hitRate": 0.5,
+        "classificationAccuracy": 0.5
+      },
+      "recent10": {
+        "samples": 2456,
+        "brier": 0.24733713355049056,
+        "logLoss": 0.8431304857435834,
+        "hitRate": 0.5,
+        "classificationAccuracy": 0.5981270358306189
+      }
+    },
+    "marketBenchmark": {
+      "status": "UNAVAILABLE",
+      "coverage": 0,
+      "independentEvents": 0,
+      "model": {
+        "samples": 0,
+        "brier": null,
+        "logLoss": null,
+        "hitRate": null,
+        "classificationAccuracy": null
+      },
+      "market": {
+        "samples": 0,
+        "brier": null,
+        "logLoss": null,
+        "hitRate": null,
+        "classificationAccuracy": null
+      },
+      "reason": "Only archived exact-line, same-selection, comparable pregame probabilities count. Current quotes are never assigned to historical games."
+    },
+    "improvement95": {
+      "constant": {
+        "blocks": 27,
+        "low": 0.006386248987992086,
+        "high": 0.013142648674314547
+      },
+      "recent10": {
+        "blocks": 27,
+        "low": 0.0006667369592252862,
+        "high": 0.013360734525529343
+      },
+      "market": {
+        "blocks": 0,
+        "low": null,
+        "high": null
+      }
+    },
+    "gates": {
+      "provenance": true,
+      "baselineImprovement": true,
+      "calibration": true,
+      "stability": true,
+      "clusteredUncertainty": true,
+      "marketBenchmark": false
+    },
+    "failedGates": [
+      "marketBenchmark"
+    ],
+    "passesIncrementalEngineeringChecks": true,
+    "model": {
+      "kind": "FROZEN_BINARY_CONTEXT",
+      "calibration": {
+        "intercept": 0.003785953118555849,
+        "slope": 1.1394314147370477
+      },
+      "prior": 0.5,
+      "shrinkage": 20,
+      "period": 4,
+      "minimumProbability": 0.55,
+      "contexts": {
+        "1000": {
+          "n": 441,
+          "hits": 205
+        },
+        "1001": {
+          "n": 392,
+          "hits": 205
+        },
+        "1010": {
+          "n": 381,
+          "hits": 192
+        },
+        "1011": {
+          "n": 451,
+          "hits": 251
+        },
+        "1100": {
+          "n": 403,
+          "hits": 207
+        },
+        "1101": {
+          "n": 460,
+          "hits": 264
+        },
+        "1110": {
+          "n": 449,
+          "hits": 254
+        },
+        "1111": {
+          "n": 638,
+          "hits": 387
+        },
+        "none": {
+          "n": 120,
+          "hits": 62
+        },
+        "0010": {
+          "n": 419,
+          "hits": 178
+        },
+        "0100": {
+          "n": 433,
+          "hits": 186
+        },
+        "0011": {
+          "n": 413,
+          "hits": 201
+        },
+        "0101": {
+          "n": 369,
+          "hits": 184
+        },
+        "0001": {
+          "n": 439,
+          "hits": 209
+        },
+        "0000": {
+          "n": 678,
+          "hits": 234
+        },
+        "0111": {
+          "n": 453,
+          "hits": 252
+        },
+        "0110": {
+          "n": 411,
+          "hits": 204
+        }
+      }
+    },
+    "reason": "Historical predictive validation rejected: marketBenchmark. No pattern approval is published."
+  },
+  "review": null
+}
