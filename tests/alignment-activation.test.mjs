@@ -1,0 +1,60 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {combineAlignment,evaluatePatterns} from '../src/lib/analytics/patterns.ts';
+import {alignmentTarget,finalApproval} from '../src/lib/analytics/decisions.ts';
+import {greenCheckPerspective} from '../src/lib/analytics/gca.ts';
+import {calculateMarketConsensus} from '../src/lib/analytics/market-consensus.ts';
+import {propAlignment} from '../src/lib/analytics/prop-alignment.ts';
+const now=Date.parse('2026-12-11T18:00:00Z'),at=new Date(now-60000).toISOString(),expires=new Date(now+300000).toISOString();
+const event={id:'unit-event',sport_key:'basketball_nba',home_team:'A',away_team:'B',commence_time:new Date(now+3600000).toISOString(),bookmakers:[]};
+const target=alignmentTarget(event,'h2h');
+const signals=()=>['market','pattern','method'].map(key=>({key,name:key,target,selection:'A',available:true,stale:false,source:'unit fixture',detail:'',expiresAt:expires,statisticallyValidated:key!=='market',modelId:key!=='market'?key+'-independent':null}));
+test('three qualifying perspectives remain aligned when final pricing is poor',()=>{
+ const alignment=combineAlignment(signals(),{riskClear:false,materialRisk:false,now,target});assert.equal(alignment.count,3);assert.equal(alignment.classification,'FULL_ALIGNMENT');assert.equal(alignment.qualified,true);
+ const result=finalApproval('A',alignment,{expiresAt:expires,approval:{expiresAt:expires,candidates:[{selection:'A',approved:false,gates:[{key:'positive_value',status:'FAIL',reason:'Negative verified price edge.'}]}]}},false,now);assert.equal(result.status,'BLOCKED');assert.equal(result.approved,false);assert.equal(alignment.count,3);
+});
+test('same event names with a different line cannot create a second vote',()=>{
+ const s=signals();s[1].target='different-line';s[2].available=false;const r=combineAlignment(s,{riskClear:true,materialRisk:false,now,target});assert.equal(r.count,1);assert.equal(r.perspectives.find(p=>p.key==='pattern').status,'BLOCKED');
+});
+test('a one-to-one split is one supporting vote and one opposing vote, not zero evidence',()=>{
+ const s=signals();s[1].selection='B';s[2].available=false;const r=combineAlignment(s,{riskClear:false,materialRisk:false,now,target});assert.equal(r.selection,'A');assert.equal(r.count,1);assert.equal(r.perspectives[1].status,'OPPOSED');assert.equal(r.perspectives[2].status,'INSUFFICIENT_DATA');
+});
+test('conditional agreement preserves opposition and requires final contradiction review',()=>{
+ const s=signals();s[0].selection='B';const r=combineAlignment(s,{riskClear:true,materialRisk:false,now,target});assert.equal(r.count,2);assert.equal(r.classification,'CONDITIONAL_ALIGNMENT');assert.deepEqual(r.opposing,['market']);const decision=finalApproval('A',r,null,false,now);assert.equal(decision.approved,false);assert.equal(decision.gates.find(g=>g.key==='contradiction_review').status,'MISSING');
+});
+const statisticalKeys=['event_state','research','source_integrity','data_completeness','known_risks','model_validation','lineup','injuries','workload','environment','integrity','supporting_evidence','sport_performance','calibrated_estimate'];
+const research={eventId:event.id,sport:event.sport_key,market:'h2h',line:null,selection:'A',status:'LEAN_ONLY',expiresAt:expires,modelVersion:'unit-independent-model',explanation:'Unit fixture',input:{startTime:event.commence_time,home:'A',away:'B',retrievedAt:at,evidence:[],verifications:[]}};
+const approval={candidates:[{selection:'A',modelVersion:'independent-v1',gates:[...statisticalKeys.map(key=>({key,status:'PASS',reason:'Unit test pass'})),{key:'current_price',status:'MISSING',reason:'Fanatics not offered.'},{key:'positive_value',status:'FAIL',reason:'Bad price'},{key:'settlement',status:'MISSING',reason:'Action contract unverified'}]}]};
+test('GCA statistical qualification does not require Fanatics availability or positive value',()=>{
+ const r=greenCheckPerspective(event,'h2h',research,approval,now);assert.equal(r.available,true);assert.equal(r.status,'ALIGNED');assert.equal(r.statisticallyValidated,true);
+});
+test('GCA missing calibration, unresolved injury and expired evidence never qualify',()=>{
+ for(const [key,state,status]of [['model_validation','MISSING','INSUFFICIENT_DATA'],['injuries','FAIL','BLOCKED']]){const copy=structuredClone(approval);copy.candidates[0].gates.find(g=>g.key===key).status=state;const r=greenCheckPerspective(event,'h2h',research,copy,now);assert.equal(r.available,false);assert.equal(r.status,status);}
+ const stale=greenCheckPerspective(event,'h2h',{...research,expiresAt:at},approval,now);assert.equal(stale.status,'STALE');assert.equal(stale.available,false);
+});
+test('MCA normal-completion comparison and final sportsbook settlement are independent',()=>{
+ const books=['fanatics','fanduel','espnbet'].map(key=>({key,title:key,markets:[{key:'h2h',comparisonClass:'NBA_FULL_GAME_OT_NORMAL_COMPLETION',comparisonSourceUrl:'https://example.org/rules',last_update:at,outcomes:[{name:'A',price:-150},{name:'B',price:130}]}]}));
+ const r=calculateMarketConsensus({...event,bookmakers:books},'h2h',now,{requireReviewedComparison:true});assert.equal(r.qualified,true);assert.equal(r.settlementVerified,false);assert.equal(r.comparisonVerified,true);assert.equal(r.books.length,3);
+ books[2].markets[0].comparisonClass='REGULATION_ONLY';const mismatch=calculateMarketConsensus({...event,bookmakers:books},'h2h',now,{requireReviewedComparison:true});assert.equal(mismatch.qualified,false);
+});
+test('exact-line descriptive means and medians are calculated without a green prediction',()=>{
+ const observations=[1,2,3,4,10].map((value,i)=>({eventId:'past'+i,entityId:'p',entity:'Player',sport:'basketball_nba',market:'rebounds',value,startedAt:new Date(now-(10-i)*86400000).toISOString(),settledAt:new Date(now-(10-i)*86400000+7200000).toISOString(),observedAt:at,sourceUrl:'https://example.org/actual'}));
+ const p=evaluatePatterns({sport:'basketball_nba',market:'rebounds',entityId:'p',entity:'Player',selection:'Over',line:2.5,side:'over',eventStart:event.commence_time,asOf:new Date(now).toISOString(),observations});assert.equal(p.summary.mean,4);assert.equal(p.summary.median,3);assert.equal(p.qualified,false);assert.equal(p.summary.windows[3].complete,false);
+});
+test('stale Fanatics execution price cannot veto three other fresh market sources',()=>{
+ const quote=(key,time)=>({key,title:key,markets:[{key:'h2h',last_update:time,outcomes:[{name:'A',price:-150},{name:'B',price:130}]}]});
+ const r=calculateMarketConsensus({...event,bookmakers:[quote('fanatics',new Date(now-3600000).toISOString()),quote('a',at),quote('b',at),quote('c',at)]},'h2h',now);assert.equal(r.qualified,true);assert.deepEqual(r.books,['a','b','c']);
+});
+test('conflicting simultaneous operator quotes are a market integrity block',()=>{
+ const quote=(key,price=-150)=>({key,title:key,markets:[{key:'h2h',last_update:at,outcomes:[{name:'A',price},{name:'B',price:price===-150?130:210}]}]});
+ const r=calculateMarketConsensus({...event,bookmakers:[quote('fanatics'),{...quote('fanatics',-250),provider:'BettingPros'},quote('a'),quote('b'),quote('c')]},'h2h',now);assert.equal(r.qualified,false);assert.equal(r.integrityIssues.length,1);assert.ok(!r.books.includes('fanatics'));
+});
+test('reviewed PRA baseline can qualify, but only for its trained entity and verified current context',()=>{
+ const observations=Array.from({length:30},(_,i)=>({eventId:'past'+i,entityId:'p',entity:'Player',sport:'basketball_nba',market:'rebounds',value:i%4===0?1:3,startedAt:new Date(now-(40-i)*86400000).toISOString(),settledAt:new Date(now-(40-i)*86400000+7200000).toISOString(),observedAt:at,sourceUrl:'https://example.org/unit-fixture'}));
+ const review={entityIds:['p'],id:'unit-reviewed-baseline',modelId:'unit-baseline',sport:'basketball_nba',market:'rebounds',entityScope:'PLAYER',line:2.5,selectionRule:'EXACT_LINE_OVER',trainingSamples:400,holdoutSamples:120,trainedBefore:'2024-01-01T00:00:00Z',calibratedBefore:'2024-06-01T00:00:00Z',holdoutThrough:'2025-01-01T00:00:00Z',expiresAt:'2027-01-01T00:00:00Z',brier:.18,baselineBrier:.22,logLoss:.5,baselineLogLoss:.6,qualifyingBaseline:true,incrementalEvidence:false,sourceUrl:'https://example.org/unit-review',predictor:{kind:'CALIBRATED_PERFORMANCE_BASELINE',rate:.7,sample:400,calibration:{intercept:0,slope:1},minimumProbability:.6}};
+ const input={sport:'basketball_nba',market:'rebounds',entityId:'p',entity:'Player',selection:'Over',line:2.5,side:'over',eventStart:event.commence_time,asOf:new Date(now).toISOString(),observations,contextVerified:true,review};
+ assert.equal(evaluatePatterns(input).qualified,true);assert.equal(evaluatePatterns({...input,contextVerified:false}).qualified,false);assert.equal(evaluatePatterns({...input,review:{...review,entityIds:['another-player']}}).qualified,false);
+});
+test('undated prop history and a single quote never become PRA/GCA votes',()=>{
+ const p=propAlignment({eventId:'e',sport:'icehockey_nhl',playerId:'p',marketId:321,line:2.5,side:'over',historyCount:10,datedHistory:false},now);assert.equal(p.count,0);assert.equal(p.finalApproval.approved,false);assert.ok(p.perspectives.every(s=>s.status==='INSUFFICIENT_DATA'));const other=propAlignment({eventId:'e',sport:'icehockey_nhl',playerId:'q',marketId:321,line:2.5,side:'over',historyCount:10,datedHistory:false},now);assert.notEqual(p.target,other.target);
+});

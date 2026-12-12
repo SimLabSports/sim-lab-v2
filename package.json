@@ -4,12 +4,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev --hostname 0.0.0.0",
-    "build": "next build",
-    "start": "next start --hostname 0.0.0.0",
+    "dev": "node scripts/run-next.mjs dev --hostname 127.0.0.1",
+    "build": "node scripts/run-next.mjs build",
+    "start": "node scripts/run-next.mjs start --hostname 127.0.0.1",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
-    "prebuild": "node scripts/prepare-production-build.mjs"
+    "prebuild": "node scripts/prepare-production-build.mjs",
+    "check:env": "node scripts/check-runtime-env.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
@@ -28,5 +29,8 @@
     "@types/react-dom": "^19.0.0",
     "tailwindcss": "^4.0.0",
     "typescript": "^5.7.0"
+  },
+  "overrides": {
+    "postcss": "^8.5.23"
   }
 }

@@ -1,3 +1,5 @@
+> Historical implementation/audit record. The current private-development architecture, verification and limitations are in [analytics-v2-upgrade.md](analytics-v2-upgrade.md). Earlier model reviews and provider checks are not renewed by this note.
+
 # Automatic GCM approval
 
 The decision engine is `src/lib/gcm/approval.ts`. Server-side orchestration in `decision-server.ts` applies it after independent AI research and reapplies it to saved research against current prices on every intelligence read. Decisions, both candidate assessments, categories, grades, gates, timestamps and source IDs are persisted in the existing `gcm_evaluations.record` JSON. No new database migration is required.

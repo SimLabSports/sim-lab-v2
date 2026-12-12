@@ -1,3 +1,5 @@
+> Historical implementation/audit record. The current private-development architecture, verification and limitations are in [analytics-v2-upgrade.md](analytics-v2-upgrade.md). Earlier model reviews and provider checks are not renewed by this note.
+
 # GCM operational boundaries
 
 The original handoff is a methodology, not a trained model or historical performance record. The implemented AI chooses evidence IDs from verified statistics. It receives no market prices or expert opinions. A research lean remains `LEAN_ONLY`, with null probability, edge and uncertainty, and cannot qualify alignment or featured approval.

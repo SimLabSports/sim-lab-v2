@@ -1,6 +1,7 @@
 import 'server-only';
 import {createHash} from 'node:crypto';
-import {unstable_cache} from 'next/cache';
+import type {PoolClient} from 'pg';
+import {sharedProviderFetch} from '../analytics/provider-cache';
 import {z} from 'zod';
 import {database} from '../server/database';
 import {providerFailed,providerSucceeded} from '../server/provider-http';
@@ -9,6 +10,7 @@ import type {MarketEvent} from '../markets';
 import type {ResearchInput} from '../research-types';
 
 const sports:Record<string,string>={americanfootball_nfl:'NFL',americanfootball_ncaaf:'NCAAF',basketball_nba:'NBA',basketball_wnba:'WNBA',basketball_ncaab:'NCAAB',baseball_mlb:'MLB',icehockey_nhl:'NHL',mma_mixed_martial_arts:'UFC',golf_pga_championship_winner:'GOLF'};
+const eventDate=(start:string)=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(start));
 export const bettingProsSport=(key:string)=>sports[key]??(key.startsWith('soccer_')?'SOCCER':key.startsWith('golf_')?'GOLF':null);
 const metadata=z.object({tier:z.string(),page_limit:z.number().int().positive()});
 const envelope=z.object({consumer_api:metadata.optional(),_pagination:z.object({page:z.number(),total_pages:z.number(),total_items:z.number(),limit:z.number()}).optional()}).passthrough();
@@ -22,26 +24,29 @@ export async function bettingProsBudgetStatus(){const r=await database().query<{
 
 
 // Shared UTC-day budget survives serverless workers. A cache hit never spends allowance.
-async function admit(path:string){
- const client=await database().connect();
- try{await client.query('BEGIN');await client.query("SELECT pg_advisory_xact_lock(hashtext('simlab-bettingpros-budget'))");
-  const count=await client.query<{used:number}>("SELECT count(*)::int AS used FROM intelligence_audit WHERE action='bettingpros_request' AND created_at>=date_trunc('day',now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'");
-  const limit=budgetLimit();
-  if(count.rows[0].used>=limit)throw Error('BettingPros daily request budget reached; retry after midnight UTC.');
-  await client.query("INSERT INTO intelligence_audit(action,record_id) VALUES('bettingpros_request',$1)",[createHash('sha256').update(path).digest('hex')]);await client.query('COMMIT');
- }catch(error){await client.query('ROLLBACK');throw error;}finally{client.release();}
+async function admit(path:string,client:PoolClient){
+ await client.query("SELECT pg_advisory_xact_lock(hashtext('simlab-bettingpros-budget'))");
+ const count=await client.query<{used:number}>("SELECT count(*)::int AS used FROM intelligence_audit WHERE action='bettingpros_request' AND created_at>=date_trunc('day',now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'");
+ if(count.rows[0].used>=budgetLimit())throw Error('BettingPros daily request budget reached; retry after midnight UTC.');
+ await client.query("INSERT INTO intelligence_audit(action,record_id) VALUES('bettingpros_request',$1)",[createHash('sha256').update(path).digest('hex')]);
 }
 async function load(path:string){
  if(!process.env.BETTINGPROS_API_KEY)throw Error('BETTINGPROS_API_KEY is not configured.');
- await admit(path);
  try{const response=await fetch(base+path,{headers:{'x-api-key':process.env.BETTINGPROS_API_KEY},cache:'no-store',signal:AbortSignal.timeout(8000)});
-  if(!response.ok)throw Error(response.status===403?'BettingPros rejected this key (HTTP 403).':response.status===429?'BettingPros rate or daily allowance reached (HTTP 429).':`BettingPros returned HTTP ${response.status}; no replacement data used.`);
+  if(!response.ok)throw Error('BettingPros returned HTTP '+response.status+'; no replacement data used.');
   const data=envelope.parse(await response.json());providerSucceeded('BettingPros');return {data,observedAt:new Date().toISOString(),sourceUrl:base+path};
  }catch(error){const reason=error instanceof Error&&error.message.startsWith('BettingPros ')?error.message:'BettingPros did not return a valid response before the deadline.';providerFailed('BettingPros',reason);throw Error(reason);}
 }
-const cachedData=unstable_cache(load,['bettingpros-data-v1'],{revalidate:600});
-const cachedMetadata=unstable_cache(load,['bettingpros-metadata-v1'],{revalidate:3600});
-const request=(path:string)=>path.startsWith('/books?')||path.startsWith('/markets?')?cachedMetadata(path):cachedData(path);
+const request=(path:string)=>sharedProviderFetch({provider:'BettingPros',key:path,ttlSeconds:path.startsWith('/books?')||path.startsWith('/markets?')?3600:600,credits:1,dailyLimit:budgetLimit(),admit:client=>admit(path,client),load:async()=>({value:await load(path)})});
+// Internal provider adapters share the same credential, cache and PostgreSQL budget.
+// Only documented read endpoints are permitted; callers cannot supply an arbitrary host.
+export async function bettingProsRequest(path:string){if(!/^\/(?:props|events|books|markets|offers)\?/.test(path)||path.includes('api_key=')||path.includes('key='))throw Error('BettingPros endpoint is not allowlisted.');return request(path);}
+export async function bettingProsEventMatch(event:MarketEvent){
+ const sport=bettingProsSport(event.sport_key);if(!sport||!event.home_team||!event.away_team)throw Error('BettingPros sport/participants unsupported.');const date=eventDate(event.commence_time),first=await events(sport,date);const pages=[first],count=first.data._pagination?.total_pages??1;
+ if(count>5)throw Error('BettingPros event window exceeds the five-page identity scan bound.');for(let page=2;page<=count;page++)pages.push(await events(sport,date,page));
+ const matching=pages.flatMap(p=>p.data.events).filter(e=>e.sport===sport&&sameStart(utc(e.scheduled),event.commence_time)&&e.participants.some(p=>String(p.id)===e.home&&fullName(p,event.home_team!))&&e.participants.some(p=>String(p.id)===e.visitor&&fullName(p,event.away_team!)));
+ if(matching.length!==1)throw Error('BettingPros did not uniquely match sport, both participants and start.');return {event:matching[0],sport};
+}
 
 export async function bettingProsAccess(){
  if(!process.env.BETTINGPROS_API_KEY)return {configured:false,status:'NOT_CONFIGURED',reason:'BETTINGPROS_API_KEY is absent.'};
@@ -61,10 +66,10 @@ export async function enrichBettingPros(event:MarketEvent,input:ResearchInput):P
  const sport=bettingProsSport(event.sport_key);if(!process.env.BETTINGPROS_API_KEY||!sport||!input.pregame||!event.home_team||!event.away_team)return input;
  const result:ResearchInput={...input,evidence:[...input.evidence],gaps:[...input.gaps],risks:[...input.risks]};
  try{
-  const first=await events(sport,event.commence_time.slice(0,10));const pages=[first];
+  const first=await events(sport,eventDate(event.commence_time));const pages=[first];
   // Follow the documented capped page size; bounded traversal never silently claims full coverage.
   const total=first.data._pagination?.total_pages??1;
-  for(let page=2;page<=Math.min(total,5);page++)pages.push(await events(sport,event.commence_time.slice(0,10),page));
+  for(let page=2;page<=Math.min(total,5);page++)pages.push(await events(sport,eventDate(event.commence_time),page));
   if(total>5){result.gaps.push('BettingPros event window exceeded the five-page scan bound; event enrichment withheld.');return result;}
   const exact=pages.flatMap(page=>page.data.events.filter(e=>e.sport===sport&&sameStart(utc(e.scheduled),event.commence_time)&&e.participants.filter(p=>String(p.id)===e.home&&fullName(p,input.home)).length===1&&e.participants.filter(p=>String(p.id)===e.visitor&&fullName(p,input.away)).length===1).map(e=>({e,page})));
   if(exact.length!==1){result.gaps.push('BettingPros could not uniquely match both participants, sport and scheduled start; its data was not assigned to this matchup.');return result;}

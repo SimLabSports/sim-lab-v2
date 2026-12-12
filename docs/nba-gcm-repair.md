@@ -1,3 +1,5 @@
+> Historical implementation/audit record. The current private-development architecture, verification and limitations are in [analytics-v2-upgrade.md](analytics-v2-upgrade.md). Earlier model reviews and provider checks are not renewed by this note.
+
 # NBA GCM operational repair and baseline v1
 
 Reproduction: New York Knicks vs Philadelphia 76ers, Odds event `2b042ddad3d3c6c6fe5b7005dc26c775`, October 20, 2026. Expert Consensus development is paused. No visual redesign or additional automated test suite is included.

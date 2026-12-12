@@ -1,3 +1,5 @@
+> Historical implementation/audit record. The current private-development architecture, verification and limitations are in [analytics-v2-upgrade.md](analytics-v2-upgrade.md). Earlier model reviews and provider checks are not renewed by this note.
+
 # Sim Lab multi-sport coverage and implementation
 
 Subsequent NBA update: [NBA GCM operational repair and audited probability baseline](nba-gcm-repair.md). The snapshot counts below predate that repair; the runtime inventory reports the current deployed models.

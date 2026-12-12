@@ -1,0 +1,10 @@
+import 'server-only';
+import {createHash,randomBytes} from 'node:crypto';
+import {database} from '../server/database';
+const hash=(value:string)=>createHash('sha256').update(value).digest('hex');
+export async function admitMcpRequest(token:string){
+ const actor=hash('mcp:'+token),client=await database().connect();try{await client.query('BEGIN');await client.query('SELECT pg_advisory_xact_lock(hashtext($1))',[actor]);const count=await client.query<{minute:number;hour:number}>("SELECT count(*) FILTER(WHERE created_at>now()-interval '1 minute')::int AS minute,count(*)::int AS hour FROM intelligence_audit WHERE action='mcp_read_request' AND record_id=$1 AND created_at>now()-interval '1 hour'",[actor]);if(count.rows[0].minute>=30||count.rows[0].hour>=200)throw Error('MCP_RATE_LIMIT');await client.query("INSERT INTO intelligence_audit(action,record_id) VALUES('mcp_read_request',$1)",[actor]);await client.query('COMMIT');}catch(e){await client.query('ROLLBACK');throw e;}finally{client.release();}
+}
+export async function createMcpSession(token:string,protocol:string){const id=randomBytes(32).toString('hex');await database().query("INSERT INTO analytics_v2_provider_cache(key,provider,expires_at,record) VALUES($1,'MCP session',clock_timestamp()+interval '1 hour',$2)",[hash('mcp-session:'+id),JSON.stringify({actor:hash(token),protocol,ready:false})]);return id;}
+export async function readMcpSession(id:string,token:string){if(!/^[a-f0-9]{64}$/.test(id))return null;const result=await database().query<{record:{actor:string;protocol:string;ready:boolean}}>("SELECT record FROM analytics_v2_provider_cache WHERE key=$1 AND provider='MCP session' AND expires_at>clock_timestamp()",[hash('mcp-session:'+id)]);return result.rows[0]?.record.actor===hash(token)?result.rows[0].record:null;}
+export async function initializeMcpSession(id:string){await database().query("UPDATE analytics_v2_provider_cache SET record=jsonb_set(record,'{ready}','true'::jsonb) WHERE key=$1 AND provider='MCP session'",[hash('mcp-session:'+id)]);}
