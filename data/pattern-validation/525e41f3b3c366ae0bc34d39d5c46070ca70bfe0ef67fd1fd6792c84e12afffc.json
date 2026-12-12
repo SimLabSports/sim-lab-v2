@@ -1,0 +1,43 @@
+{
+  "id": "525e41f3b3c366ae0bc34d39d5c46070ca70bfe0ef67fd1fd6792c84e12afffc",
+  "engineVersion": "pra-chronological-3",
+  "inputSha256": "5dd01493d376f7e122250bd1dc3131ad01bd747d74e839de30803d7d2017fb5f",
+  "createdAt": "2026-12-12T18:36:41.040Z",
+  "sport": "icehockey_nhl",
+  "market": "h2h",
+  "line": 0.5,
+  "selectionRule": "EXACT_LINE_OVER",
+  "status": "INSUFFICIENT_DATA",
+  "reason": "Insufficient independent events for disjoint training, calibration and holdout. Two team rows from one game never count as two independent games.",
+  "failedGates": [],
+  "summary": {
+    "scope": {
+      "sport": "icehockey_nhl",
+      "market": "h2h",
+      "entityIds": [
+        "team:icehockey_nhl:minnesotawild",
+        "team:icehockey_nhl:winnipegjets"
+      ]
+    },
+    "status": "INSUFFICIENT_DATA",
+    "validationStatus": "INSUFFICIENT_DATA",
+    "approved": false,
+    "observations": 57,
+    "independentEvents": 56,
+    "required": 500,
+    "policy": {
+      "minimumIndependentEvents": 500,
+      "minimumTraining": 200,
+      "minimumCalibration": 100,
+      "minimumHoldout": 100,
+      "minimumProbability": 0.55,
+      "minimumContextSample": 20,
+      "minimumCalibrationBin": 50,
+      "maximumCalibrationError": 0.05,
+      "minimumMarketCoverage": 0.8,
+      "minimumStabilityBlocks": 3
+    },
+    "reason": "Insufficient independent events for disjoint training, calibration and holdout. Two team rows from one game never count as two independent games."
+  },
+  "review": null
+}

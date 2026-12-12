@@ -1,3 +1,4 @@
+import {enrichAvailability} from './availability';
 import 'server-only';
 import { z } from 'zod';
 import {enrichBettingPros} from './bettingpros';
@@ -73,5 +74,5 @@ export async function getStatistics(event:MarketEvent):Promise<ResearchInput>{
  result.coverage={family:profile?.family??null,researchAdapter:profile?.research??null,verifiedMetrics:[...new Set(result.evidence.filter(e=>e.entity!=='event').map(e=>e.metric))],requiredFeatures:profile?.required??['A verified sport-specific statistical module'],limits:'Evidence availability is separate from complete approval inputs and calibrated model readiness.'};
  const enriched=await enrichSettlement(event,await enrichNbaInjuries(event,await enrichSportsApiPro(event,await enrichBettingPros(event,result))));
  if(enriched.coverage)enriched.coverage={...enriched.coverage,verifiedMetrics:[...new Set(enriched.evidence.filter(e=>e.entity!=='event').map(e=>e.metric))]};
- return enriched;
+ return enrichAvailability(event,enriched);
 }

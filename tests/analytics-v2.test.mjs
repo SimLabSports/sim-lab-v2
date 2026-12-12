@@ -50,5 +50,5 @@ test('paper reporting freezes first pregame assessment and withholds unverifiabl
 });
 test('chronological pattern validation requires authentic disjoint samples and never publishes approval',()=>{
  assert.equal(validatePatternHistory(obs,2,'over').status,'INSUFFICIENT_DATA');assert.throws(()=>validatePatternHistory([...obs,obs[0]],2,'over'),/Duplicate/);
- const history=Array.from({length:600},(_,i)=>({...obs[0],eventId:'h'+i,startedAt:new Date(now-(602-i)*86400000).toISOString(),settledAt:new Date(now-(602-i)*86400000+7200000).toISOString(),value:i%4===3?1:3}));const r=validatePatternHistory(history,2,'over');assert.equal(r.approved,false);assert.equal(r.counts.holdout,120);assert.ok(r.predictions.every(p=>Date.parse(p.at)>=Date.parse(r.cutoffs.calibratedBefore)));
+ const history=Array.from({length:1200},(_,i)=>({...obs[0],eventId:'h'+i,startedAt:new Date(now-(1202-i)*86400000).toISOString(),settledAt:new Date(now-(1202-i)*86400000+7200000).toISOString(),value:i%4===3?1:3}));const r=validatePatternHistory(history,2,'over');assert.equal(r.approved,false);assert.equal(r.counts.holdout,240);assert.ok(r.predictions.every(p=>Date.parse(p.at)>=Date.parse(r.cutoffs.calibratedBefore)));
 });
