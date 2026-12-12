@@ -1,0 +1,18 @@
+export const mcpTools=[
+ {name:'get_provider_health',description:'Read the last owner-verified provider health report with original timestamps. Does not claim a new test or expose credentials.',properties:{}},
+ {name:'get_sports',description:'Read the current authorized sports catalog. Does not bulk-fetch paid odds for all leagues.',properties:{}},
+ {name:'get_events',description:'Read actual current/upcoming events for one sport, with original start times and market coverage. Uses the shared provider allowance.',properties:{sport:{type:'string'}}},
+ {name:'get_live_odds',description:'Read original current Fanatics game prices and source timestamps for one sport. No invented prices or bookmaker substitution.',properties:{sport:{type:'string'}}},
+ {name:'get_fanatics_odds',description:'Read exact-event preferred Fanatics pricing and market availability.',properties:{sport:{type:'string'},eventId:{type:'string'}}},
+ {name:'get_player_props',description:'Read bounded actual NBA rebounds or NHL shots-on-goal props and available history. Undated/capped histories do not qualify predictions.',properties:{sport:{type:'string',enum:['basketball_nba','icehockey_nhl']},eventId:{type:'string'}}},
+ {name:'get_bettingpros_data',description:'Read supported BettingPros events, market metadata and aggregate pick-count diagnostics. Aggregates are not verified independent expert consensus.',properties:{sport:{type:'string',enum:['NBA','NFL','NHL','MLB','WNBA','NCAAB','NCAAF','SOCCER','UFC','GOLF']},date:{type:'string',description:'YYYY-MM-DD Eastern event date'}}},
+ {name:'get_statistics',description:'Retrieve exact-event verified sport-specific statistical evidence and explicit source gaps. Does not execute OpenAI or invent a forecast.',properties:{sport:{type:'string'},eventId:{type:'string'}}},
+ {name:'get_green_check',description:'Read current independently evaluated Green Check intelligence and any existing stored AI assessment. Does not run a new billable AI scan.',properties:{sport:{type:'string'},eventId:{type:'string'},market:{type:'string',enum:['h2h','spreads','totals']}}},
+ {name:'compare_markets',description:'Read exact-event comparable market shares, operator counts and exclusions. Market support is not a calibrated forecast or profitability claim.',properties:{sport:{type:'string'},eventId:{type:'string'},market:{type:'string',enum:['h2h','spreads','totals']}}},
+ {name:'get_market_history',description:'Read observed price snapshots. Opening and closing prices remain unavailable unless verified; last observed is not a closing line.',properties:{sport:{type:'string'},eventId:{type:'string'},market:{type:'string',enum:['h2h','spreads','totals']}}},
+ {name:'get_performance',description:'Read real stored prospective paper results by independent component, sport and market. Missing ROI/CLV stays null.',properties:{}},
+ {name:'get_models',description:'Read deployed model metadata and current review/expiry status. Does not publish, train, modify or approve a model.',properties:{}},
+ {name:'get_api_usage',description:'Read shared daily provider usage and remaining credits where captured. Never returns keys or personal request identifiers.',properties:{}},
+] as const;
+export const publishedTools=mcpTools.map(tool=>({name:tool.name,description:tool.description,inputSchema:{type:'object',properties:tool.properties,required:Object.keys(tool.properties),additionalProperties:false},annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:false,openWorldHint:true}}));
+export const protocolVersions=['2025-11-25','2025-06-18','2025-03-26'] as const;

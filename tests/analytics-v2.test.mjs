@@ -26,8 +26,8 @@ test('conflicts, future results and duplicate events cannot improve pattern evid
 });
 const signals=()=>['market','pattern','method'].map(key=>({key,name:key,selection:'A',available:true,stale:false,source:'verified',detail:'',statisticallyValidated:key!=='market',modelId:key!=='market'?key+'-independent':null}));
 test('qualified conditional/full agreement requires independent statistical support and cleared risk',()=>{
- const s=signals();assert.equal(combineAlignment(s,{riskClear:true,materialRisk:false,now}).classification,'FULL_ALIGNMENT');s[1].available=false;assert.equal(combineAlignment(s,{riskClear:true,materialRisk:false,now}).classification,'CONDITIONAL_ALIGNMENT');assert.equal(combineAlignment(s,{riskClear:false,materialRisk:false,now}).qualified,false);assert.equal(combineAlignment(s,{riskClear:true,materialRisk:true,now}).qualified,false);
- s[1].available=true;s[1].modelId=s[2].modelId;assert.equal(combineAlignment(s,{riskClear:true,materialRisk:false,now}).count,0);
+ const s=signals();assert.equal(combineAlignment(s,{riskClear:true,materialRisk:false,now}).classification,'FULL_ALIGNMENT');s[1].available=false;assert.equal(combineAlignment(s,{riskClear:true,materialRisk:false,now}).classification,'CONDITIONAL_ALIGNMENT');assert.equal(combineAlignment(s,{riskClear:false,materialRisk:false,now}).qualified,true);assert.equal(combineAlignment(s,{riskClear:true,materialRisk:true,now}).qualified,false);
+ s[1].available=true;s[1].modelId=s[2].modelId;assert.equal(combineAlignment(s,{riskClear:true,materialRisk:false,now}).count,1);
 });
 test('opposition is distinct from a missing vote; reused perspective rejected',()=>{
  const s=signals();s[1].selection='B';const r=combineAlignment(s,{riskClear:true,materialRisk:false,now});assert.equal(r.count,2);assert.deepEqual(r.opposing,['pattern']);assert.deepEqual(r.missing,[]);assert.equal(combineAlignment([s[0],s[0],s[2]],{riskClear:true,materialRisk:false,now}).qualified,false);

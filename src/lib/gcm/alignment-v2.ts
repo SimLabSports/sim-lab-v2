@@ -18,5 +18,7 @@ export function summarizeOrderedResults(scores:readonly number[],line:number,sid
   }
   if(previous?.outcome===outcome)previous.length++;else runs.push({outcome,length:1});
  }
- return {line,side,observations:scores.length,outcomes,windows,runs,transitions,currentRun:runs[runs.length-1]??null,validatedPredictiveSignal:false as const};
+ const mean=scores.length?scores.reduce((sum,n)=>sum+n,0)/scores.length:null,sorted=[...scores].sort((a,b)=>a-b),median=sorted.length?(sorted[Math.floor((sorted.length-1)/2)]+sorted[Math.ceil((sorted.length-1)/2)])/2:null;
+ const deviation=mean===null?null:Math.sqrt(scores.reduce((sum,n)=>sum+(n-mean)**2,0)/scores.length);
+ return {mean,median,standardDeviation:deviation,line,side,observations:scores.length,outcomes,windows,runs,transitions,currentRun:runs[runs.length-1]??null,validatedPredictiveSignal:false as const};
 }

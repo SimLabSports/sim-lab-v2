@@ -5,7 +5,7 @@ import { providerJson, ProviderError } from './server/provider-http';
 import {calculateMarketConsensus} from './gcm/alignment-v2';
 import {sharedProviderFetch} from './analytics/provider-cache';
 import {recordQuotes} from './analytics/storage';
-import {withReviewedMarketScopes} from './analytics/settlement-reviews';
+import {withReviewedMarketScopes,withReviewedComparisons} from './analytics/settlement-reviews';
 const TTL=60000;
 const outcomeSchema=z.object({name:z.string(),price:z.number().refine(n=>Math.abs(n)>=100),point:z.number().optional(),description:z.string().optional()});
 const eventSchema=z.object({id:z.string(),sport_key:z.string(),sport_title:z.string(),commence_time:z.string().datetime(),home_team:z.string().nullable(),away_team:z.string().nullable(),bookmakers:z.array(z.object({key:z.string(),title:z.string(),last_update:z.string().optional(),markets:z.array(z.object({key:z.string(),last_update:z.string().optional(),outcomes:z.array(outcomeSchema)}))}))});
@@ -47,9 +47,9 @@ export async function getMarketData(sportKey='all'):Promise<MarketResponse>{
      const events=await oddsRequest(`sports/${encodeURIComponent(item.key)}/odds`,{...scope,markets:item.has_outrights?'outrights':'h2h,spreads,totals',oddsFormat:'american',dateFormat:'iso'},data=>z.array(eventSchema).parse(data));
      // No sportsbook substitution; source timestamps govern individual quote freshness.
      const now=Date.now();
-     const normalized=events.map(event=>withReviewedMarketScopes({...event,bookmakers:event.bookmakers.map(book=>({...book,provider:'The Odds API' as const}))} as MarketEvent,now));
+     const normalized=events.map(event=>withReviewedComparisons(withReviewedMarketScopes({...event,bookmakers:event.bookmakers.map(book=>({...book,provider:'The Odds API' as const}))} as MarketEvent,now),now));
      for(const event of normalized){privateBooks.set(event.id,{books:event.bookmakers,expires:now+TTL});await recordQuotes(event);}
-     feed={...feed,events:normalized.map(event=>({...event,marketConsensusPreview:{h2h:calculateMarketConsensus(event,'h2h',now,{requireReviewedSettlement:true}),spreads:calculateMarketConsensus(event,'spreads',now,{requireReviewedSettlement:true}),totals:calculateMarketConsensus(event,'totals',now,{requireReviewedSettlement:true})},bookmakers:event.bookmakers.filter(book=>book.key==='fanatics')})),fetchedAt:new Date().toISOString()};
+     feed={...feed,events:normalized.map(event=>({...event,marketConsensusPreview:{h2h:calculateMarketConsensus(event,'h2h',now,{requireReviewedComparison:true}),spreads:calculateMarketConsensus(event,'spreads',now,{requireReviewedComparison:true}),totals:calculateMarketConsensus(event,'totals',now,{requireReviewedComparison:true})},bookmakers:event.bookmakers.filter(book=>book.key==='fanatics')})),fetchedAt:new Date().toISOString()};
      feeds.set(item.key,{feed,expires:Date.now()+TTL});
     }catch(error){feed.error=error instanceof Error?error.message:'Provider retrieval failed.';base.refreshError=feed.error;}
    }
@@ -72,3 +72,14 @@ export async function getLiveEvent(id:string,sport:string){
 }
 
 export async function getSettledScores(sport:string){if(!/^[a-z0-9_]+$/.test(sport))throw Error('Invalid sport.');return oddsRequest(`sports/${sport}/scores`,{daysFrom:'3',dateFormat:'iso'},data=>z.array(z.object({id:z.string(),sport_key:z.string(),commence_time:z.string(),home_team:z.string(),away_team:z.string(),completed:z.boolean(),last_update:z.string().nullable(),scores:z.array(z.object({name:z.string(),score:z.string()})).nullable()})).parse(data),600000);}
+
+export async function oddsAccess(){
+ if(!process.env.ODDS_API_KEY)return {configured:false,status:'NOT_CONFIGURED',checkedAt:new Date().toISOString()};
+ try{const response=await fetch('https://api.the-odds-api.com/v4/sports',{headers:{'x-api-key':process.env.ODDS_API_KEY},cache:'no-store',signal:AbortSignal.timeout(10000)});if(!response.ok)return {configured:true,status:'UNAVAILABLE',httpStatus:response.status,checkedAt:new Date().toISOString()};const catalog=catalogSchema.parse(await response.json());const header=(name:string)=>{const raw=response.headers.get(name);return raw!==null&&Number.isFinite(Number(raw))?Number(raw):null;};return {configured:true,status:'VERIFIED',httpStatus:response.status,checkedAt:new Date().toISOString(),quotaFreeProbe:true,remainingCredits:header('x-requests-remaining'),usedCredits:header('x-requests-used'),lastRequestCredits:header('x-requests-last'),sports:catalog.filter(s=>s.active).map(s=>({key:s.key,title:s.title,group:s.group,futures:s.has_outrights})),limits:'Active catalog and authentication verified. Priced events, Fanatics coverage and props require separate successful exact-market requests.'};}catch{return {configured:true,status:'UNAVAILABLE',checkedAt:new Date().toISOString(),reason:'Odds authentication/catalog probe failed or returned an unsupported response.'};}
+}
+
+export async function getPlayerPropOdds(event:MarketEvent){
+ const market=event.sport_key==='basketball_nba'?'player_rebounds':event.sport_key==='icehockey_nhl'?'player_shots_on_goal':null;if(!market)throw Error('Only documented NBA rebounds and NHL shots-on-goal props are mapped.');
+ const result=await oddsRequest(`sports/${event.sport_key}/events/${event.id}/odds`,{bookmakers:'fanatics',markets:market,oddsFormat:'american',dateFormat:'iso'},data=>eventSchema.parse(data),60000);
+ if(result.id!==event.id||result.sport_key!==event.sport_key||result.home_team!==event.home_team||result.away_team!==event.away_team||Date.parse(result.commence_time)!==Date.parse(event.commence_time))throw Error('Player prop response event identity differs.');return {eventId:event.id,sport:event.sport_key,market,source:'The Odds API',bookmakers:result.bookmakers.filter(b=>b.key==='fanatics'),retrievedAt:new Date().toISOString()};
+}

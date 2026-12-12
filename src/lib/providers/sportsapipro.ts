@@ -1,6 +1,7 @@
 import 'server-only';
 import {createHash} from 'node:crypto';
-import {unstable_cache} from 'next/cache';
+import type {PoolClient} from 'pg';
+import {sharedProviderFetch} from '../analytics/provider-cache';
 import {database} from '../server/database';
 import {z} from 'zod';
 import {participantKey,sameStart} from '../event-identity';
@@ -14,10 +15,9 @@ export function sportsApiProSport(key:string):SportsApiProSport|null{return ({ba
 const limit=()=>Math.min(80,Math.max(1,Math.floor(Number(process.env.SPORTSAPIPRO_DAILY_LIMIT)||80)));
 const base='https://api.sportsapipro.com/v2';
 export async function sportsApiProBudget(){const r=await database().query<{used:number}>("SELECT count(*)::int AS used FROM intelligence_audit WHERE action='sportsapipro_request' AND created_at>=date_trunc('day',now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'");return {used:r.rows[0].used,limit:limit()};}
-async function admit(path:string){const client=await database().connect();try{await client.query('BEGIN');await client.query("SELECT pg_advisory_xact_lock(hashtext('simlab-sportsapipro-budget'))");const r=await client.query<{used:number}>("SELECT count(*)::int AS used FROM intelligence_audit WHERE action='sportsapipro_request' AND created_at>=date_trunc('day',now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'");if(r.rows[0].used>=limit())throw Error('SportsAPIPro local daily budget reached; retry after midnight UTC.');await client.query("INSERT INTO intelligence_audit(action,record_id) VALUES('sportsapipro_request',$1)",[createHash('sha256').update(path).digest('hex')]);await client.query('COMMIT');}catch(e){await client.query('ROLLBACK');throw e;}finally{client.release();}}
+async function admit(path:string,client:PoolClient){await client.query("SELECT pg_advisory_xact_lock(hashtext('simlab-sportsapipro-budget'))");const r=await client.query<{used:number}>("SELECT count(*)::int AS used FROM intelligence_audit WHERE action='sportsapipro_request' AND created_at>=date_trunc('day',now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'");if(r.rows[0].used>=limit())throw Error('SportsAPIPro local daily budget reached; retry after midnight UTC.');await client.query("INSERT INTO intelligence_audit(action,record_id) VALUES('sportsapipro_request',$1)",[createHash('sha256').update(path).digest('hex')]);}
 async function load(path:string){
  if(!process.env.SPORTSAPIPRO_API_KEY)throw Error('SportsAPIPro key is not configured.');
- await admit(path);
  try{
   const r=await fetch(base+path,{headers:{'x-api-key':process.env.SPORTSAPIPRO_API_KEY},cache:'no-store',signal:AbortSignal.timeout(15000)});
   const quota={remaining:r.headers.get('x-ratelimit-remaining'),reset:r.headers.get('x-ratelimit-reset')};
@@ -30,8 +30,8 @@ async function load(path:string){
  }
 }
 // Cache unsuccessful HTTP responses as well: polling cannot repeatedly consume a rejected allowance.
-const cached=unstable_cache(load,['sportsapipro-v2'],{revalidate:600});
-const status=unstable_cache(load,['sportsapipro-status-v1'],{revalidate:3600});
+const cached=(path:string)=>sharedProviderFetch({provider:'SportsAPIPro',key:path,ttlSeconds:path.endsWith('/status')?300:600,credits:1,dailyLimit:limit(),admit:client=>admit(path,client),load:async()=>({value:await load(path)})});
+const status=cached;
 const scheduled=z.object({success:z.literal(true),events:z.array(z.object({id:z.number().int().positive(),homeTeam:z.object({name:z.string()}),awayTeam:z.object({name:z.string()}),startTimestamp:z.number(),status:z.object({type:z.string()}),tournament:z.object({name:z.string()})}))});
 const player=z.object({player:z.object({id:z.number(),name:z.string()}),substitute:z.boolean()});
 const card=z.object({players:z.array(player),missingPlayers:z.array(z.object({type:z.string()})).optional()});

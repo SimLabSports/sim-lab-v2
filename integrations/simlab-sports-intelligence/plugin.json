@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "simlab-sports-intelligence",
+  "version": "1.0.0",
+  "description": "Authenticated read-only access to the existing Sim Lab sports intelligence application.",
+  "author": {"name": "Sim Lab Sports"},
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Sim Lab Sports Intelligence",
+        "shortDescription": "Verified sports intelligence",
+        "longDescription": "Read provider health, actual supported sports and events, Fanatics prices, bounded player props, statistics, stored Green Check analysis, market comparisons, paper performance and model status. Missing data and unvalidated forecasts never become approvals. Cannot place wagers or modify credentials, models or administration.",
+        "developerName": "Sim Lab Sports",
+        "category": "Productivity",
+        "capabilities": [],
+        "logo": "assets/icon.svg",
+        "composerIcon": "assets/icon.svg",
+        "brandColor": "#36F78C",
+        "defaultPrompt": "Check Sim Lab provider health and show verified upcoming sports intelligence with source timestamps and missing approval requirements."
+      }
+    }
+  }
+}
