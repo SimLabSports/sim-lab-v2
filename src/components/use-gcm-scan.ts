@@ -13,8 +13,8 @@ export async function runGcmScan(event:MarketEvent,market:MarketKey){
  if(!task){
   const cached=results.get(key);
   const embedded=event.intelligence?.[market];
-  if(embedded?.gcm&&embedded.gcm.status!=='ERROR'&&embedded.gcm.modelVersion.startsWith('gcm-grounded-research-11')&&Date.parse(embedded.gcm.expiresAt)>Date.now())return embedded;
-  if(cached?.gcm&&cached.gcm.status!=='ERROR'&&Date.parse(cached.gcm.expiresAt)>Date.now())return cached;
+  if(embedded?.pattern?.sources?.length&&embedded.gcm&&embedded.gcm.status!=='ERROR'&&embedded.gcm.modelVersion.startsWith('gcm-grounded-research-11')&&Date.parse(embedded.gcm.expiresAt)>Date.now())return embedded;
+  if(cached?.pattern?.sources?.length&&cached.gcm&&cached.gcm.status!=='ERROR'&&Date.parse(cached.gcm.expiresAt)>Date.now())return cached;
   task=(async()=>{
    const response=await fetch('/api/gcm/evaluate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({eventId:event.id,sport:event.sport_key,market}),cache:'no-store',signal:AbortSignal.timeout(125000)});
    let value=await response.json();
@@ -39,6 +39,7 @@ export function useGcmScan(event:MarketEvent,market:MarketKey){
  const result=results.get(key);
  const expiry=result?.gcm?.approval?.expiresAt??event.intelligence?.[market]?.gcm?.approval?.expiresAt;
  useEffect(()=>{const delay=expiry?Date.parse(expiry)-Date.now():NaN;if(!Number.isFinite(delay)||delay<=0)return;const timer=setTimeout(()=>refresh(value=>value+1),Math.min(delay+25,2147483647));return()=>clearTimeout(timer);},[expiry]);
- const usable=result?.gcm&&Date.parse(result.gcm.expiresAt)>Date.now()?result:undefined;
- return {event:usable?{...event,intelligence:{...event.intelligence,[market]:usable}}:event,loading:pending.has(pendingIdentity(event,market)),error,run};
+ const usable=result&&(Date.parse(result.computedAt??'')+300000>Date.now()||result.gcm&&Date.parse(result.gcm.expiresAt)>Date.now())?result:undefined;
+ const update=(evaluation:LiveEvaluation)=>{results.set(key,evaluation);listeners.forEach(listener=>listener());};
+ return {event:usable?{...event,intelligence:{...event.intelligence,[market]:usable}}:event,loading:pending.has(pendingIdentity(event,market)),error,run,update};
 }

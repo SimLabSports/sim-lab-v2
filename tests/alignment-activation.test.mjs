@@ -5,10 +5,25 @@ import {alignmentTarget,finalApproval} from '../src/lib/analytics/decisions.ts';
 import {greenCheckPerspective} from '../src/lib/analytics/gca.ts';
 import {calculateMarketConsensus} from '../src/lib/analytics/market-consensus.ts';
 import {propAlignment} from '../src/lib/analytics/prop-alignment.ts';
+import {normalizeBettingProsHistory} from '../src/lib/analytics/bettingpros-history.ts';
 const now=Date.parse('2026-12-11T18:00:00Z'),at=new Date(now-60000).toISOString(),expires=new Date(now+300000).toISOString();
 const event={id:'unit-event',sport_key:'basketball_nba',home_team:'A',away_team:'B',commence_time:new Date(now+3600000).toISOString(),bookmakers:[]};
 const target=alignmentTarget(event,'h2h');
 const signals=()=>['market','pattern','method'].map(key=>({key,name:key,target,selection:'A',available:true,stale:false,source:'unit fixture',detail:'',expiresAt:expires,statisticallyValidated:key!=='market',modelId:key!=='market'?key+'-independent':null}));
+
+test('BettingPros historical scores require exact completed participants, outcome and pregame availability',()=>{
+ const row={id:10,sport:'NBA',scheduled:'2026-12-01T18:00:00Z',season:2026,status:'closed',home:'A',visitor:'B',participants:[{id:'A',name:'A'},{id:'B',name:'B'}],results:{outcomes:[{label:'event',winner:'A',scores:[{participant:'A',score:110},{participant:'B',score:100}]}]}};
+ const input={page:{events:[row]},providerSport:'NBA',sport:'basketball_nba',teamId:'A',teamName:'A',eventStart:'2026-12-12T22:00:00Z',observedAt:'2026-12-12T17:00:00Z',sourceUrl:'https://api.bettingpros.com/v3/events?sport=NBA',corroborating:[]};
+ const valid=normalizeBettingProsHistory(input);assert.equal(valid.rows.length,1);assert.equal(valid.rows[0].scored,110);assert.equal(valid.rows[0].settledAt,input.observedAt);
+ for(const changed of [{...row,status:'live'},{...row,sport:'NHL'},{...row,scheduled:'2026-12-13T18:00:00Z'},{...row,results:{outcomes:[{...row.results.outcomes[0],winner:'B'}]}}])assert.equal(normalizeBettingProsHistory({...input,page:{events:[changed]}}).rows.length,0);
+ assert.equal(normalizeBettingProsHistory({...input,page:{events:[row,row]}}).rows.length,1);
+});
+test('timezone-less BettingPros history needs independently matching dated results rather than an invented timezone',()=>{
+ const row={id:10,sport:'NBA',scheduled:'2026-12-01 18:00:00',season:2026,status:'closed',home:'A',visitor:'B',participants:[{id:'A',name:'A'},{id:'B',name:'B'}],results:{outcomes:[{label:'event',winner:'A',scores:[{participant:'A',score:110},{participant:'B',score:100}]}]}};
+ const input={page:{events:[row]},providerSport:'NBA',sport:'basketball_nba',teamId:'A',teamName:'A',eventStart:'2026-12-12T22:00:00Z',observedAt:'2026-12-12T17:00:00Z',sourceUrl:'https://api.bettingpros.com/v3/events?sport=NBA',corroborating:[]};
+ assert.equal(normalizeBettingProsHistory(input).rows.length,0);
+ const result=normalizeBettingProsHistory({...input,corroborating:[{entity:'A',entityId:'espn-1',startedAt:'2026-12-01T18:00:00Z',scored:110,allowed:100}]});assert.equal(result.rows.length,1);assert.equal(result.rows[0].entityId,'espn-1');
+});
 test('three qualifying perspectives remain aligned when final pricing is poor',()=>{
  const alignment=combineAlignment(signals(),{riskClear:false,materialRisk:false,now,target});assert.equal(alignment.count,3);assert.equal(alignment.classification,'FULL_ALIGNMENT');assert.equal(alignment.qualified,true);
  const result=finalApproval('A',alignment,{expiresAt:expires,approval:{expiresAt:expires,candidates:[{selection:'A',approved:false,gates:[{key:'positive_value',status:'FAIL',reason:'Negative verified price edge.'}]}]}},false,now);assert.equal(result.status,'BLOCKED');assert.equal(result.approved,false);assert.equal(alignment.count,3);
