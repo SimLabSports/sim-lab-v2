@@ -15,7 +15,7 @@ export async function POST(request:NextRequest){
  if(!parsed.success)return NextResponse.json({error:'Supply 1–25 real, reviewed, source-attributed picks.',issues:parsed.error.issues.map(i=>({field:i.path.join('.'),message:i.message}))},{status:400});
  const results=[];
  for(const [index,data]of parsed.data.picks.entries()){
-  try{const {event}=await getLiveEvent(data.eventId,data.sport);const saved=await importExpertPick(data,event);results.push({index,eventId:data.eventId,sport:data.sport,imported:true,id:saved.id});}
+  try{const {event}=await getLiveEvent(data.eventId,data.sport,data.market);const saved=await importExpertPick(data,event);results.push({index,eventId:data.eventId,sport:data.sport,imported:true,id:saved.id});}
   catch{results.push({index,eventId:data.eventId,sport:data.sport,imported:false,reason:'Import rejected: verify exact current event/selection/line, timestamps, source independence, duplicate records and storage access. No vote from this item was added.'});}
  }
  return NextResponse.json({imported:results.filter(r=>r.imported).length,rejected:results.filter(r=>!r.imported).length,results,atomic:false},{status:results.every(r=>r.imported)?200:207});

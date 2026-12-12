@@ -17,7 +17,7 @@ import {persistAssessment} from './storage';
 import {sourceBookmakers} from '../market-server';
 const riskKeys=['event_market','event_state','source_integrity','known_risks','lineup','injuries','workload','environment','integrity','settlement','current_price'];
 export async function intelligence(event:MarketEvent,key:MarketKey='h2h',runResearch=false,visitor?:string,recordPaper=runResearch):Promise<LiveEvaluation>{
- let bookSnapshots=sourceBookmakers(event);
+ let bookSnapshots=sourceBookmakers(event,key);
  const market=getMarket(event,key),fanaticsFavorite=marketFavorite(market),updated=market?.last_update??getBook(event)?.last_update,stale=isStale(updated);
  const line=market?.outcomes.find(o=>o.name===fanaticsFavorite)?.point??market?.outcomes[0]?.point??null;
  const saved=runResearch?await evaluateGcm(event,key,line,visitor):await storedGcm(event,key,line);const gcm=saved?withApproval(event,key,saved):null;
