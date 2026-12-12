@@ -12,7 +12,7 @@ import {greenCheckPerspective} from './gca';
 import {alignmentTarget,perspectiveNames,finalApproval as decideFinalApproval} from './decisions';
 import {bettingProsMarketBooks,storedBettingProsMarketBooks} from '../providers/bettingpros-market';
 import {withReviewedComparisons} from './settlement-reviews';
-import {storedPatternInput} from './pattern-source';
+import {storedPatternInput,researchPatternInput} from './pattern-source';
 import {persistAssessment} from './storage';
 import {sourceBookmakers} from '../market-server';
 const riskKeys=['event_market','event_state','source_integrity','known_risks','lineup','injuries','workload','environment','integrity','settlement','current_price'];
@@ -26,7 +26,10 @@ export async function intelligence(event:MarketEvent,key:MarketKey='h2h',runRese
  if(supplementalMarket)bookSnapshots=[...bookSnapshots,...supplementalMarket.bookmakers];
  const comparisonEvent=withReviewedComparisons({...event,bookmakers:bookSnapshots});
  const marketConsensus=calculateMarketConsensus(comparisonEvent,key,Date.now(),{requireReviewedComparison:true});
- const history=gcm?.input??await storedPatternInput(event);const pattern=teamPatternAlignment(event,key,history??undefined),target=alignmentTarget(comparisonEvent,key);
+ let history=await storedPatternInput(event);
+ if(runResearch&&!gcm?.scanQuota){try{history=await researchPatternInput(event,gcm?.input);}catch{/* Preserve available stored/provider evidence when history access fails. */}}
+ history??=gcm?.input??null;
+ const pattern=teamPatternAlignment(event,key,history??undefined),target=alignmentTarget(comparisonEvent,key);
  const chosen=gcm?.approval?.candidates.find(c=>c.selection===gcm.selection)??gcm?.approval?.candidates[0],gates=chosen?.gates??[];
  const materialRisk=gates.some(g=>['known_risks','event_state','lineup','injuries','workload','environment','integrity'].includes(g.key)&&g.status==='FAIL');
  const riskClear=riskKeys.every(k=>gates.some(g=>g.key===k&&g.status==='PASS'))&&!materialRisk;
