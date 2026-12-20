@@ -5,9 +5,16 @@ import {validatePatternHistory} from '../src/lib/analytics/pattern-validation.ts
 import {paperReturn,gradeGameSelection,summarizePaperPerformance} from '../src/lib/analytics/performance.ts';
 import {calculateMarketConsensus} from '../src/lib/analytics/market-consensus.ts';
 import {parseHistoryFile,inspectHistoryRows,normalizeHistoryRow,historyEventId,historyEntityId} from '../src/lib/analytics/history-contract.ts';
+import {ownerArchiveBatch,ownerArchiveRows} from '../src/lib/analytics/owner-archive-contract.ts';
 const now=Date.parse('2026-12-11T12:00:00Z'),stamp=new Date(now-60000).toISOString();
 const book=(key,scope)=>({key,title:key,markets:[{key:'h2h',last_update:stamp,settlementClass:scope,settlementSourceUrl:scope?'https://example.org/rules':undefined,outcomes:[{name:'A',price:-150},{name:'B',price:130}]}]});
 const event=books=>({id:'unit',sport_key:'basketball_nba',home_team:'A',away_team:'B',commence_time:new Date(now+3600000).toISOString(),bookmakers:books});
+test('personal archive revisions are idempotent and cannot become model observations',()=>{
+ const batch={archiveSha256:'a'.repeat(64),filename:'SIM_LABS_Outcomes_test.zip',expectedRecords:1,manifest:{format:'SIM_LABS_OWNER_OUTCOMES_V1',integrity:'ok',manifestVerified:true,source:'OWNER_SUPPLIED_PERSONAL_LEDGER',sections:{draft_selections:1},limitations:['Test fixture only']},rows:[{section:'draft_selections',rowId:'test-draft',record:{selection:'TEST ONLY',model_eligible:true}}]};
+ const valid=ownerArchiveBatch.parse(batch),a=ownerArchiveRows(valid),b=ownerArchiveRows(valid);assert.equal(a[0].id,b[0].id);assert.equal(a[0].model_eligible,false);
+ assert.notEqual(ownerArchiveRows({...valid,rows:[{...valid.rows[0],record:{selection:'CORRECTED TEST ONLY'}}]})[0].id,a[0].id);
+ assert.equal(ownerArchiveBatch.safeParse({...batch,rows:[{...batch.rows[0],section:'simlab_history_sources'}]}).success,false);
+});
 test('archive inspection rejects aggregates, invented times and retrospective pregame prices',()=>{
  const row={kind:'OUTCOME',eventId:'test-game',sport:'icehockey_nhl',league:'NHL',season:'2026',startedAt:'2026-12-01T00:00:00Z',observedAt:'2026-12-02T00:00:00Z',availableAt:'2026-12-01T03:00:00Z',home:'Team A',away:'Team B',entityId:'id',entity:'Player',entityKind:'PLAYER',market:'player_saves',actualValue:28,resultVerified:true,sourceUrl:'https://example.org/final',period:'FULL_EVENT',completion:'NORMAL'};
  const r=inspectHistoryRows([row,{...row,kind:'AGGREGATE'},{...row,observedAt:'2026-12-02 00:00:00'},{...row,kind:'PRICE',bookmaker:'fanatics',odds:-120}],Date.parse('2026-12-03T00:00:00Z'));
