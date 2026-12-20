@@ -4,9 +4,27 @@ import {evaluatePatterns,combineAlignment} from '../src/lib/analytics/patterns.t
 import {validatePatternHistory} from '../src/lib/analytics/pattern-validation.ts';
 import {paperReturn,gradeGameSelection,summarizePaperPerformance} from '../src/lib/analytics/performance.ts';
 import {calculateMarketConsensus} from '../src/lib/analytics/market-consensus.ts';
+import {parseHistoryFile,inspectHistoryRows,normalizeHistoryRow,historyEventId,historyEntityId} from '../src/lib/analytics/history-contract.ts';
 const now=Date.parse('2026-12-11T12:00:00Z'),stamp=new Date(now-60000).toISOString();
 const book=(key,scope)=>({key,title:key,markets:[{key:'h2h',last_update:stamp,settlementClass:scope,settlementSourceUrl:scope?'https://example.org/rules':undefined,outcomes:[{name:'A',price:-150},{name:'B',price:130}]}]});
 const event=books=>({id:'unit',sport_key:'basketball_nba',home_team:'A',away_team:'B',commence_time:new Date(now+3600000).toISOString(),bookmakers:books});
+test('archive inspection rejects aggregates, invented times and retrospective pregame prices',()=>{
+ const row={kind:'OUTCOME',eventId:'test-game',sport:'icehockey_nhl',league:'NHL',season:'2026',startedAt:'2026-12-01T00:00:00Z',observedAt:'2026-12-02T00:00:00Z',availableAt:'2026-12-01T03:00:00Z',home:'Team A',away:'Team B',entityId:'id',entity:'Player',entityKind:'PLAYER',market:'player_saves',actualValue:28,resultVerified:true,sourceUrl:'https://example.org/final',period:'FULL_EVENT',completion:'NORMAL'};
+ const r=inspectHistoryRows([row,{...row,kind:'AGGREGATE'},{...row,observedAt:'2026-12-02 00:00:00'},{...row,kind:'PRICE',bookmaker:'fanatics',odds:-120}],Date.parse('2026-12-03T00:00:00Z'));
+ assert.equal(r.accepted.length,1);assert.equal(r.errors.length,3);
+ assert.equal(historyEventId(row),historyEventId({...row,eventId:'different-provider-id'}));assert.equal(historyEntityId(row),'player:icehockey_nhl:id');
+ assert.throws(()=>normalizeHistoryRow({...row,availableAt:'2026-11-30T00:00:00Z'}));
+});
+test('archive CSV preserves quoted values and refuses ambiguous schemas',()=>{
+ assert.deepEqual(parseHistoryFile('entity,actualValue,sourceUrl\n"Last, First",28,https://example.org/result\n','csv'),[{entity:'Last, First',actualValue:28,sourceUrl:'https://example.org/result'}]);
+ assert.throws(()=>parseHistoryFile('entity,entity\nA,A','csv'));assert.throws(()=>parseHistoryFile('entity\n"unclosed','csv'));
+});
+test('market diagnostics distinguish expired reviews, stale quotes and insufficient operators',()=>{
+ const expired=event(['fanatics','fanduel','draftkings'].map(b=>{const x=book(b);x.markets[0].comparisonReviewStatus='EXPIRED';return x;}));
+ assert.equal(calculateMarketConsensus(expired,'h2h',now,{requireReviewedComparison:true}).diagnostic,'EXPIRED_REVIEW');
+ assert.equal(calculateMarketConsensus(event([book('fanatics')]),'h2h',now).diagnostic,'INSUFFICIENT_COVERAGE');
+ assert.equal(calculateMarketConsensus(event([book('fanatics')]),'h2h',now+1200000).diagnostic,'STALE_DATA');
+});
 test('market references retain shares but require reviewed matching settlement for a live vote',()=>{
  const r=calculateMarketConsensus(event([book('fanatics'),book('draftkings'),book('fanduel')]),'h2h',now,{requireReviewedSettlement:true});
  assert.equal(r.status,'AVAILABLE');assert.equal(r.qualified,false);assert.equal(r.probabilities.length,2);

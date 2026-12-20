@@ -1,7 +1,10 @@
+.git/
+node_modules/
+.next/
+.next-dev/
 .cache/
 .env*
 !.env.example
-.next-dev/
-artifacts/qa/
-*.tsbuildinfo
+artifacts/
 dev.log
+*.tsbuildinfo
