@@ -52,3 +52,10 @@ test('chronological pattern validation requires authentic disjoint samples and n
  assert.equal(validatePatternHistory(obs,2,'over').status,'INSUFFICIENT_DATA');assert.throws(()=>validatePatternHistory([...obs,obs[0]],2,'over'),/Duplicate/);
  const history=Array.from({length:1200},(_,i)=>({...obs[0],eventId:'h'+i,startedAt:new Date(now-(1202-i)*86400000).toISOString(),settledAt:new Date(now-(1202-i)*86400000+7200000).toISOString(),value:i%4===3?1:3}));const r=validatePatternHistory(history,2,'over');assert.equal(r.approved,false);assert.equal(r.counts.holdout,240);assert.ok(r.predictions.every(p=>Date.parse(p.at)>=Date.parse(r.cutoffs.calibratedBefore)));
 });
+
+test('market diagnostics distinguish expired reviews, stale quotes and insufficient operators',()=>{
+ const expired=event(['fanatics','fanduel','draftkings'].map(b=>{const x=book(b);x.markets[0].comparisonReviewStatus='EXPIRED';return x;}));
+ assert.equal(calculateMarketConsensus(expired,'h2h',now,{requireReviewedComparison:true}).diagnostic,'EXPIRED_REVIEW');
+ assert.equal(calculateMarketConsensus(event([book('fanatics')]),'h2h',now).diagnostic,'INSUFFICIENT_COVERAGE');
+ assert.equal(calculateMarketConsensus(event([book('fanatics')]),'h2h',now+1200000).diagnostic,'STALE_DATA');
+});

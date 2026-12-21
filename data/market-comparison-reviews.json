@@ -5,9 +5,29 @@
     "market": "h2h",
     "comparisonClass": "NBA_FULL_GAME_OT_NORMAL_COMPLETION",
     "sourceUrl": "https://sportsbook.fanatics.com/legal/md/house-rules",
-    "reviewedAt": "2026-12-11T17:40:19.894Z",
-    "expiresAt": "2026-12-18T17:40:19.895Z",
-    "scope": "Market-support comparison for normally completed full games only. Exceptional void/abandonment/venue rules and executable price/value remain separate final gates."
+    "reviewedAt": "2026-12-20T20:57:23.120Z",
+    "expiresAt": "2026-12-27T20:57:23.121Z",
+    "scope": "Normally completed full-game score markets only, at identical selections and thresholds. NBA includes overtime; NHL includes overtime and one winning shootout goal. Exceptional action/void, player participation and executable Fanatics Maryland value remain separate. Reverified 2026-12-20 against the cited operator rules."
+  },
+  {
+    "book": "fanatics",
+    "sport": "basketball_nba",
+    "market": "spreads",
+    "comparisonClass": "NBA_FULL_GAME_OT_NORMAL_COMPLETION",
+    "sourceUrl": "https://sportsbook.fanatics.com/legal/md/house-rules",
+    "reviewedAt": "2026-12-20T20:57:23.120Z",
+    "expiresAt": "2026-12-27T20:57:23.121Z",
+    "scope": "Normally completed full-game score markets only, at identical selections and thresholds. NBA includes overtime; NHL includes overtime and one winning shootout goal. Exceptional action/void, player participation and executable Fanatics Maryland value remain separate. Reverified 2026-12-20 against the cited operator rules."
+  },
+  {
+    "book": "fanatics",
+    "sport": "basketball_nba",
+    "market": "totals",
+    "comparisonClass": "NBA_FULL_GAME_OT_NORMAL_COMPLETION",
+    "sourceUrl": "https://sportsbook.fanatics.com/legal/md/house-rules",
+    "reviewedAt": "2026-12-20T20:57:23.120Z",
+    "expiresAt": "2026-12-27T20:57:23.121Z",
+    "scope": "Normally completed full-game score markets only, at identical selections and thresholds. NBA includes overtime; NHL includes overtime and one winning shootout goal. Exceptional action/void, player participation and executable Fanatics Maryland value remain separate. Reverified 2026-12-20 against the cited operator rules."
   },
   {
     "book": "fanduel",
@@ -15,9 +35,29 @@
     "market": "h2h",
     "comparisonClass": "NBA_FULL_GAME_OT_NORMAL_COMPLETION",
     "sourceUrl": "https://policies.fanduel.com/SB/MD/2026-10-29T12-02-28.html",
-    "reviewedAt": "2026-12-11T17:40:19.894Z",
-    "expiresAt": "2026-12-18T17:40:19.895Z",
-    "scope": "Market-support comparison for normally completed full games only. Exceptional void/abandonment/venue rules and executable price/value remain separate final gates."
+    "reviewedAt": "2026-12-20T20:57:23.120Z",
+    "expiresAt": "2026-12-27T20:57:23.121Z",
+    "scope": "Normally completed full-game score markets only, at identical selections and thresholds. NBA includes overtime; NHL includes overtime and one winning shootout goal. Exceptional action/void, player participation and executable Fanatics Maryland value remain separate. Reverified 2026-12-20 against the cited operator rules."
+  },
+  {
+    "book": "fanduel",
+    "sport": "basketball_nba",
+    "market": "spreads",
+    "comparisonClass": "NBA_FULL_GAME_OT_NORMAL_COMPLETION",
+    "sourceUrl": "https://policies.fanduel.com/SB/MD/2026-10-29T12-02-28.html",
+    "reviewedAt": "2026-12-20T20:57:23.120Z",
+    "expiresAt": "2026-12-27T20:57:23.121Z",
+    "scope": "Normally completed full-game score markets only, at identical selections and thresholds. NBA includes overtime; NHL includes overtime and one winning shootout goal. Exceptional action/void, player participation and executable Fanatics Maryland value remain separate. Reverified 2026-12-20 against the cited operator rules."
+  },
+  {
+    "book": "fanduel",
+    "sport": "basketball_nba",
+    "market": "totals",
+    "comparisonClass": "NBA_FULL_GAME_OT_NORMAL_COMPLETION",
+    "sourceUrl": "https://policies.fanduel.com/SB/MD/2026-10-29T12-02-28.html",
+    "reviewedAt": "2026-12-20T20:57:23.120Z",
+    "expiresAt": "2026-12-27T20:57:23.121Z",
+    "scope": "Normally completed full-game score markets only, at identical selections and thresholds. NBA includes overtime; NHL includes overtime and one winning shootout goal. Exceptional action/void, player participation and executable Fanatics Maryland value remain separate. Reverified 2026-12-20 against the cited operator rules."
   },
   {
     "book": "espnbet",
@@ -25,9 +65,29 @@
     "market": "h2h",
     "comparisonClass": "NBA_FULL_GAME_OT_NORMAL_COMPLETION",
     "sourceUrl": "https://thescorebethelp.zendesk.com/hc/en-us/articles/41414689578509-House-Rules-Maryland",
-    "reviewedAt": "2026-12-11T17:40:19.894Z",
-    "expiresAt": "2026-12-18T17:40:19.895Z",
-    "scope": "Market-support comparison for normally completed full games only. Exceptional void/abandonment/venue rules and executable price/value remain separate final gates."
+    "reviewedAt": "2026-12-20T20:57:23.120Z",
+    "expiresAt": "2026-12-27T20:57:23.121Z",
+    "scope": "Normally completed full-game score markets only, at identical selections and thresholds. NBA includes overtime; NHL includes overtime and one winning shootout goal. Exceptional action/void, player participation and executable Fanatics Maryland value remain separate. Reverified 2026-12-20 against the cited operator rules."
+  },
+  {
+    "book": "espnbet",
+    "sport": "basketball_nba",
+    "market": "spreads",
+    "comparisonClass": "NBA_FULL_GAME_OT_NORMAL_COMPLETION",
+    "sourceUrl": "https://thescorebethelp.zendesk.com/hc/en-us/articles/41414689578509-House-Rules-Maryland",
+    "reviewedAt": "2026-12-20T20:57:23.120Z",
+    "expiresAt": "2026-12-27T20:57:23.121Z",
+    "scope": "Normally completed full-game score markets only, at identical selections and thresholds. NBA includes overtime; NHL includes overtime and one winning shootout goal. Exceptional action/void, player participation and executable Fanatics Maryland value remain separate. Reverified 2026-12-20 against the cited operator rules."
+  },
+  {
+    "book": "espnbet",
+    "sport": "basketball_nba",
+    "market": "totals",
+    "comparisonClass": "NBA_FULL_GAME_OT_NORMAL_COMPLETION",
+    "sourceUrl": "https://thescorebethelp.zendesk.com/hc/en-us/articles/41414689578509-House-Rules-Maryland",
+    "reviewedAt": "2026-12-20T20:57:23.120Z",
+    "expiresAt": "2026-12-27T20:57:23.121Z",
+    "scope": "Normally completed full-game score markets only, at identical selections and thresholds. NBA includes overtime; NHL includes overtime and one winning shootout goal. Exceptional action/void, player participation and executable Fanatics Maryland value remain separate. Reverified 2026-12-20 against the cited operator rules."
   },
   {
     "book": "fanatics",
@@ -35,9 +95,29 @@
     "market": "h2h",
     "comparisonClass": "NHL_FULL_GAME_OT_SO_NORMAL_COMPLETION",
     "sourceUrl": "https://sportsbook.fanatics.com/legal/md/house-rules",
-    "reviewedAt": "2026-12-11T17:55:01.262Z",
-    "expiresAt": "2026-12-18T17:55:01.263Z",
-    "scope": "Market-support comparison of normally completed NHL full games including overtime and shootout winner only. Player shootout statistics and exceptional action/void rules are excluded; final Fanatics settlement/value remains separate."
+    "reviewedAt": "2026-12-20T20:57:23.120Z",
+    "expiresAt": "2026-12-27T20:57:23.121Z",
+    "scope": "Normally completed full-game score markets only, at identical selections and thresholds. NBA includes overtime; NHL includes overtime and one winning shootout goal. Exceptional action/void, player participation and executable Fanatics Maryland value remain separate. Reverified 2026-12-20 against the cited operator rules."
+  },
+  {
+    "book": "fanatics",
+    "sport": "icehockey_nhl",
+    "market": "spreads",
+    "comparisonClass": "NHL_FULL_GAME_OT_SO_NORMAL_COMPLETION",
+    "sourceUrl": "https://sportsbook.fanatics.com/legal/md/house-rules",
+    "reviewedAt": "2026-12-20T20:57:23.120Z",
+    "expiresAt": "2026-12-27T20:57:23.121Z",
+    "scope": "Normally completed full-game score markets only, at identical selections and thresholds. NBA includes overtime; NHL includes overtime and one winning shootout goal. Exceptional action/void, player participation and executable Fanatics Maryland value remain separate. Reverified 2026-12-20 against the cited operator rules."
+  },
+  {
+    "book": "fanatics",
+    "sport": "icehockey_nhl",
+    "market": "totals",
+    "comparisonClass": "NHL_FULL_GAME_OT_SO_NORMAL_COMPLETION",
+    "sourceUrl": "https://sportsbook.fanatics.com/legal/md/house-rules",
+    "reviewedAt": "2026-12-20T20:57:23.120Z",
+    "expiresAt": "2026-12-27T20:57:23.121Z",
+    "scope": "Normally completed full-game score markets only, at identical selections and thresholds. NBA includes overtime; NHL includes overtime and one winning shootout goal. Exceptional action/void, player participation and executable Fanatics Maryland value remain separate. Reverified 2026-12-20 against the cited operator rules."
   },
   {
     "book": "fanduel",
@@ -45,9 +125,29 @@
     "market": "h2h",
     "comparisonClass": "NHL_FULL_GAME_OT_SO_NORMAL_COMPLETION",
     "sourceUrl": "https://policies.fanduel.com/SB/MD/2026-10-29T12-02-28.html",
-    "reviewedAt": "2026-12-11T17:55:01.263Z",
-    "expiresAt": "2026-12-18T17:55:01.263Z",
-    "scope": "Market-support comparison of normally completed NHL full games including overtime and shootout winner only. Player shootout statistics and exceptional action/void rules are excluded; final Fanatics settlement/value remains separate."
+    "reviewedAt": "2026-12-20T20:57:23.120Z",
+    "expiresAt": "2026-12-27T20:57:23.121Z",
+    "scope": "Normally completed full-game score markets only, at identical selections and thresholds. NBA includes overtime; NHL includes overtime and one winning shootout goal. Exceptional action/void, player participation and executable Fanatics Maryland value remain separate. Reverified 2026-12-20 against the cited operator rules."
+  },
+  {
+    "book": "fanduel",
+    "sport": "icehockey_nhl",
+    "market": "spreads",
+    "comparisonClass": "NHL_FULL_GAME_OT_SO_NORMAL_COMPLETION",
+    "sourceUrl": "https://policies.fanduel.com/SB/MD/2026-10-29T12-02-28.html",
+    "reviewedAt": "2026-12-20T20:57:23.120Z",
+    "expiresAt": "2026-12-27T20:57:23.121Z",
+    "scope": "Normally completed full-game score markets only, at identical selections and thresholds. NBA includes overtime; NHL includes overtime and one winning shootout goal. Exceptional action/void, player participation and executable Fanatics Maryland value remain separate. Reverified 2026-12-20 against the cited operator rules."
+  },
+  {
+    "book": "fanduel",
+    "sport": "icehockey_nhl",
+    "market": "totals",
+    "comparisonClass": "NHL_FULL_GAME_OT_SO_NORMAL_COMPLETION",
+    "sourceUrl": "https://policies.fanduel.com/SB/MD/2026-10-29T12-02-28.html",
+    "reviewedAt": "2026-12-20T20:57:23.120Z",
+    "expiresAt": "2026-12-27T20:57:23.121Z",
+    "scope": "Normally completed full-game score markets only, at identical selections and thresholds. NBA includes overtime; NHL includes overtime and one winning shootout goal. Exceptional action/void, player participation and executable Fanatics Maryland value remain separate. Reverified 2026-12-20 against the cited operator rules."
   },
   {
     "book": "espnbet",
@@ -55,8 +155,28 @@
     "market": "h2h",
     "comparisonClass": "NHL_FULL_GAME_OT_SO_NORMAL_COMPLETION",
     "sourceUrl": "https://thescorebethelp.zendesk.com/hc/en-us/articles/41414689578509-House-Rules-Maryland",
-    "reviewedAt": "2026-12-11T17:55:01.263Z",
-    "expiresAt": "2026-12-18T17:55:01.263Z",
-    "scope": "Market-support comparison of normally completed NHL full games including overtime and shootout winner only. Player shootout statistics and exceptional action/void rules are excluded; final Fanatics settlement/value remains separate."
+    "reviewedAt": "2026-12-20T20:57:23.120Z",
+    "expiresAt": "2026-12-27T20:57:23.121Z",
+    "scope": "Normally completed full-game score markets only, at identical selections and thresholds. NBA includes overtime; NHL includes overtime and one winning shootout goal. Exceptional action/void, player participation and executable Fanatics Maryland value remain separate. Reverified 2026-12-20 against the cited operator rules."
+  },
+  {
+    "book": "espnbet",
+    "sport": "icehockey_nhl",
+    "market": "spreads",
+    "comparisonClass": "NHL_FULL_GAME_OT_SO_NORMAL_COMPLETION",
+    "sourceUrl": "https://thescorebethelp.zendesk.com/hc/en-us/articles/41414689578509-House-Rules-Maryland",
+    "reviewedAt": "2026-12-20T20:57:23.120Z",
+    "expiresAt": "2026-12-27T20:57:23.121Z",
+    "scope": "Normally completed full-game score markets only, at identical selections and thresholds. NBA includes overtime; NHL includes overtime and one winning shootout goal. Exceptional action/void, player participation and executable Fanatics Maryland value remain separate. Reverified 2026-12-20 against the cited operator rules."
+  },
+  {
+    "book": "espnbet",
+    "sport": "icehockey_nhl",
+    "market": "totals",
+    "comparisonClass": "NHL_FULL_GAME_OT_SO_NORMAL_COMPLETION",
+    "sourceUrl": "https://thescorebethelp.zendesk.com/hc/en-us/articles/41414689578509-House-Rules-Maryland",
+    "reviewedAt": "2026-12-20T20:57:23.120Z",
+    "expiresAt": "2026-12-27T20:57:23.121Z",
+    "scope": "Normally completed full-game score markets only, at identical selections and thresholds. NBA includes overtime; NHL includes overtime and one winning shootout goal. Exceptional action/void, player participation and executable Fanatics Maryland value remain separate. Reverified 2026-12-20 against the cited operator rules."
   }
 ]
