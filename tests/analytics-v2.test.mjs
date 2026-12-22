@@ -59,3 +59,23 @@ test('market diagnostics distinguish expired reviews, stale quotes and insuffici
  assert.equal(calculateMarketConsensus(event([book('fanatics')]),'h2h',now).diagnostic,'INSUFFICIENT_COVERAGE');
  assert.equal(calculateMarketConsensus(event([book('fanatics')]),'h2h',now+1200000).diagnostic,'STALE_DATA');
 });
+
+import {marketComparisonScope} from '../src/lib/analytics/market-comparison-scope.ts';
+test('all-sport MCA routing keeps product and period exclusions explicit',()=>{
+ for(const sport of ['americanfootball_nfl','americanfootball_ncaaf','basketball_wnba','basketball_euroleague','baseball_mlb','icehockey_ahl','soccer_epl','handball_germany_bundesliga'])for(const market of ['h2h','spreads','totals'])assert.ok(marketComparisonScope(sport,market).family,sport+':'+market);
+ assert.equal(marketComparisonScope('handball_germany_bundesliga','h2h').drawRequired,true);
+ for(const [sport,market] of [['tennis_atp_wimbledon','spreads'],['boxing_boxing','totals'],['mma_mixed_martial_arts','totals'],['cricket_test_match','h2h'],['aussierules_afl','h2h'],['rugby_league_nrl','totals'],['golf_pga_championship','outrights'],['soccer_futsal','h2h'],['unknown_league','h2h']]){
+  const scope=marketComparisonScope(sport,market);assert.equal(scope.family,null);assert.ok(scope.reason);
+ }
+});
+test('regulation three-way markets require the draw and exact half-point lines exclude split payoffs',()=>{
+ const books=['fanatics','fanduel','espnbet'].map(key=>{const b=book(key);b.markets[0].comparisonDrawRequired=true;return b;});
+ const handball={...event(books),sport_key:'handball_germany_bundesliga'};
+ assert.match(calculateMarketConsensus(handball,'h2h',now).reason,/outcome set/);
+ for(const b of books)b.markets[0].outcomes.push({name:'Draw',price:500});
+ assert.equal(calculateMarketConsensus(handball,'h2h',now).qualified,true);
+ const spreads=event(['fanatics','fanduel','espnbet'].map(key=>({key,title:key,markets:[{key:'spreads',last_update:stamp,outcomes:[{name:'A',price:-120,point:-.25},{name:'B',price:100,point:.25}]}]})));
+ assert.match(calculateMarketConsensus(spreads,'spreads',now).reason,/quarter-line/);
+ for(const b of spreads.bookmakers)for(const o of b.markets[0].outcomes)o.point*=2;
+ assert.equal(calculateMarketConsensus(spreads,'spreads',now).qualified,true);
+});
