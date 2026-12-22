@@ -19,6 +19,13 @@ export async function runGcmScan(event:MarketEvent,market:MarketKey){
    const response=await fetch('/api/gcm/evaluate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({eventId:event.id,sport:event.sport_key,market}),cache:'no-store',signal:AbortSignal.timeout(125000)});
    let value=await response.json();
    if(response.status===202){for(let i=0;i<8;i++){await new Promise(resolve=>setTimeout(resolve,1500));const read=await fetch(`/api/intelligence?eventId=${encodeURIComponent(event.id)}&sport=${event.sport_key}&market=${market}`,{cache:'no-store'});if(read.ok){const saved=await read.json();if(saved.gcm?.status!=='ERROR'&&saved.gcm?.modelVersion.startsWith('gcm-grounded-research-11')&&Date.parse(saved.gcm.expiresAt)>Date.now()){value=saved;break;}}}}
+   if(response.status===429&&value.gcm?.scanQuota&&['h2h','spreads','totals'].includes(market)){
+    const researchError=value.gcm.explanation||'AI research quota reached.';
+    // This separate route retains its own five-per-hour visitor limit and all
+    // provider budgets. It never submits another OpenAI request.
+    try{const refresh=await fetch('/api/v2/patterns',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({eventId:event.id,sport:event.sport_key,market}),cache:'no-store',signal:AbortSignal.timeout(95000)});const packet=await refresh.json();if(refresh.ok&&packet.evaluation?.schemaVersion==='simlab-analytics-3')results.set(key,packet.evaluation);}catch{/* Preserve the AI quota error and existing evidence; no substitute data. */}
+    throw new Error(researchError+' Pattern history uses its separate data-only refresh and qualification rules.');
+   }
    if(!response.ok)throw new Error(value.gcm?.explanation||value.error||'The scan could not be completed.');
    for(const [id,stored]of results)if(!stored.gcm||Date.parse(stored.gcm.expiresAt)<=Date.now())results.delete(id);
    if(results.size>=200)results.delete(results.keys().next().value!);

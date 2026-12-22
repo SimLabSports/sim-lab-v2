@@ -92,3 +92,18 @@ test('reviewed PRA baseline can qualify, but only for its trained entity and ver
 test('undated prop history and a single quote never become PRA/GCA votes',()=>{
  const p=propAlignment({eventId:'e',sport:'icehockey_nhl',playerId:'p',marketId:321,line:2.5,side:'over',historyCount:10,datedHistory:false},now);assert.equal(p.count,0);assert.equal(p.finalApproval.approved,false);assert.ok(p.perspectives.every(s=>s.status==='INSUFFICIENT_DATA'));const other=propAlignment({eventId:'e',sport:'icehockey_nhl',playerId:'q',marketId:321,line:2.5,side:'over',historyCount:10,datedHistory:false},now);assert.notEqual(p.target,other.target);
 });
+
+import {patternContextStatus} from '../src/lib/analytics/pattern-context.ts';
+test('PRA current context requires exact identity and fresh underlying citations, not only a fresh clearance',()=>{
+ const input={eventId:event.id,sport:event.sport_key,startTime:event.commence_time,home:'A',away:'B',pregame:true,lineupConfirmed:true,injuriesVerified:true,evidence:[{id:'fact',sourceUrl:'https://example.test/current',observedAt:at}],verifications:['lineup','injuries','workload','integrity'].map(kind=>({kind,status:'CLEAR',observedAt:at,evidenceIds:['fact']}))};
+ assert.equal(patternContextStatus(event,input,now).qualified,true);
+ assert.equal(patternContextStatus(event,{...input,eventId:'other'},now).qualified,false);
+ assert.equal(patternContextStatus(event,{...input,evidence:[{...input.evidence[0],observedAt:new Date(now-1800000).toISOString()}]},now).qualified,false);
+ assert.equal(patternContextStatus(event,{...input,verifications:[...input.verifications,{...input.verifications[0],status:'BLOCKED'}]},now).qualified,false);
+ assert.equal(patternContextStatus(event,{...input,evidence:[...input.evidence,...input.evidence]},now).qualified,false);
+});
+test('confirmed game-inactive participants conflict with an active starting unit even without injury labels',()=>{
+ const fact={eventId:event.id,sport:event.sport_key,team:'A',player:'Player',sourceUrl:'https://example.test/current',observedAt:at,evidenceId:'fact',scope:'EXACT_EVENT'};
+ const r=evaluateAvailability({eventId:event.id,sport:event.sport_key,startTime:event.commence_time,home:'A',away:'B',now,facts:[{...fact,kind:'GAME_ACTIVE',status:'AVAILABLE',complete:true},{...fact,kind:'GAME_INACTIVE',status:'CONFIRMED'}]});
+ assert.equal(r.status,'BLOCKED');assert.ok(r.gates.every(g=>g.status==='BLOCKED'));
+});
