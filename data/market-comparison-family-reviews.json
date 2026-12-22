@@ -1,0 +1,632 @@
+[
+  {
+    "family": "football",
+    "book": "fanatics",
+    "market": "h2h",
+    "comparisonClass": "FOOTBALL_FULL_GAME_OT_NORMAL_COMPLETION",
+    "sourceUrl": "https://sportsbook.fanatics.com/legal/md/house-rules",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "football",
+    "book": "fanatics",
+    "market": "spreads",
+    "comparisonClass": "FOOTBALL_FULL_GAME_OT_NORMAL_COMPLETION",
+    "sourceUrl": "https://sportsbook.fanatics.com/legal/md/house-rules",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "football",
+    "book": "fanatics",
+    "market": "totals",
+    "comparisonClass": "FOOTBALL_FULL_GAME_OT_NORMAL_COMPLETION",
+    "sourceUrl": "https://sportsbook.fanatics.com/legal/md/house-rules",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "football",
+    "book": "fanduel",
+    "market": "h2h",
+    "comparisonClass": "FOOTBALL_FULL_GAME_OT_NORMAL_COMPLETION",
+    "sourceUrl": "https://policies.fanduel.com/SB/MD/2026-10-29T12-02-28.html",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "football",
+    "book": "fanduel",
+    "market": "spreads",
+    "comparisonClass": "FOOTBALL_FULL_GAME_OT_NORMAL_COMPLETION",
+    "sourceUrl": "https://policies.fanduel.com/SB/MD/2026-10-29T12-02-28.html",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "football",
+    "book": "fanduel",
+    "market": "totals",
+    "comparisonClass": "FOOTBALL_FULL_GAME_OT_NORMAL_COMPLETION",
+    "sourceUrl": "https://policies.fanduel.com/SB/MD/2026-10-29T12-02-28.html",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "football",
+    "book": "espnbet",
+    "market": "h2h",
+    "comparisonClass": "FOOTBALL_FULL_GAME_OT_NORMAL_COMPLETION",
+    "sourceUrl": "https://thescorebethelp.zendesk.com/hc/en-us/articles/41414689578509-House-Rules-Maryland",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "football",
+    "book": "espnbet",
+    "market": "spreads",
+    "comparisonClass": "FOOTBALL_FULL_GAME_OT_NORMAL_COMPLETION",
+    "sourceUrl": "https://thescorebethelp.zendesk.com/hc/en-us/articles/41414689578509-House-Rules-Maryland",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "football",
+    "book": "espnbet",
+    "market": "totals",
+    "comparisonClass": "FOOTBALL_FULL_GAME_OT_NORMAL_COMPLETION",
+    "sourceUrl": "https://thescorebethelp.zendesk.com/hc/en-us/articles/41414689578509-House-Rules-Maryland",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "basketball",
+    "book": "fanatics",
+    "market": "h2h",
+    "comparisonClass": "BASKETBALL_FULL_GAME_OT_NORMAL_COMPLETION",
+    "sourceUrl": "https://sportsbook.fanatics.com/legal/md/house-rules",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "basketball",
+    "book": "fanatics",
+    "market": "spreads",
+    "comparisonClass": "BASKETBALL_FULL_GAME_OT_NORMAL_COMPLETION",
+    "sourceUrl": "https://sportsbook.fanatics.com/legal/md/house-rules",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "basketball",
+    "book": "fanatics",
+    "market": "totals",
+    "comparisonClass": "BASKETBALL_FULL_GAME_OT_NORMAL_COMPLETION",
+    "sourceUrl": "https://sportsbook.fanatics.com/legal/md/house-rules",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "basketball",
+    "book": "fanduel",
+    "market": "h2h",
+    "comparisonClass": "BASKETBALL_FULL_GAME_OT_NORMAL_COMPLETION",
+    "sourceUrl": "https://policies.fanduel.com/SB/MD/2026-10-29T12-02-28.html",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "basketball",
+    "book": "fanduel",
+    "market": "spreads",
+    "comparisonClass": "BASKETBALL_FULL_GAME_OT_NORMAL_COMPLETION",
+    "sourceUrl": "https://policies.fanduel.com/SB/MD/2026-10-29T12-02-28.html",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "basketball",
+    "book": "fanduel",
+    "market": "totals",
+    "comparisonClass": "BASKETBALL_FULL_GAME_OT_NORMAL_COMPLETION",
+    "sourceUrl": "https://policies.fanduel.com/SB/MD/2026-10-29T12-02-28.html",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "basketball",
+    "book": "espnbet",
+    "market": "h2h",
+    "comparisonClass": "BASKETBALL_FULL_GAME_OT_NORMAL_COMPLETION",
+    "sourceUrl": "https://thescorebethelp.zendesk.com/hc/en-us/articles/41414689578509-House-Rules-Maryland",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "basketball",
+    "book": "espnbet",
+    "market": "spreads",
+    "comparisonClass": "BASKETBALL_FULL_GAME_OT_NORMAL_COMPLETION",
+    "sourceUrl": "https://thescorebethelp.zendesk.com/hc/en-us/articles/41414689578509-House-Rules-Maryland",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "basketball",
+    "book": "espnbet",
+    "market": "totals",
+    "comparisonClass": "BASKETBALL_FULL_GAME_OT_NORMAL_COMPLETION",
+    "sourceUrl": "https://thescorebethelp.zendesk.com/hc/en-us/articles/41414689578509-House-Rules-Maryland",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "mlb",
+    "book": "fanatics",
+    "market": "h2h",
+    "comparisonClass": "MLB_FULL_GAME_EXTRA_INNINGS_NORMAL_COMPLETION",
+    "sourceUrl": "https://sportsbook.fanatics.com/legal/md/house-rules",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "mlb",
+    "book": "fanatics",
+    "market": "spreads",
+    "comparisonClass": "MLB_FULL_GAME_EXTRA_INNINGS_NORMAL_COMPLETION",
+    "sourceUrl": "https://sportsbook.fanatics.com/legal/md/house-rules",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "mlb",
+    "book": "fanatics",
+    "market": "totals",
+    "comparisonClass": "MLB_FULL_GAME_EXTRA_INNINGS_NORMAL_COMPLETION",
+    "sourceUrl": "https://sportsbook.fanatics.com/legal/md/house-rules",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "mlb",
+    "book": "fanduel",
+    "market": "h2h",
+    "comparisonClass": "MLB_FULL_GAME_EXTRA_INNINGS_NORMAL_COMPLETION",
+    "sourceUrl": "https://policies.fanduel.com/SB/MD/2026-10-29T12-02-28.html",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "mlb",
+    "book": "fanduel",
+    "market": "spreads",
+    "comparisonClass": "MLB_FULL_GAME_EXTRA_INNINGS_NORMAL_COMPLETION",
+    "sourceUrl": "https://policies.fanduel.com/SB/MD/2026-10-29T12-02-28.html",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "mlb",
+    "book": "fanduel",
+    "market": "totals",
+    "comparisonClass": "MLB_FULL_GAME_EXTRA_INNINGS_NORMAL_COMPLETION",
+    "sourceUrl": "https://policies.fanduel.com/SB/MD/2026-10-29T12-02-28.html",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "mlb",
+    "book": "espnbet",
+    "market": "h2h",
+    "comparisonClass": "MLB_FULL_GAME_EXTRA_INNINGS_NORMAL_COMPLETION",
+    "sourceUrl": "https://thescorebethelp.zendesk.com/hc/en-us/articles/41414689578509-House-Rules-Maryland",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "mlb",
+    "book": "espnbet",
+    "market": "spreads",
+    "comparisonClass": "MLB_FULL_GAME_EXTRA_INNINGS_NORMAL_COMPLETION",
+    "sourceUrl": "https://thescorebethelp.zendesk.com/hc/en-us/articles/41414689578509-House-Rules-Maryland",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "mlb",
+    "book": "espnbet",
+    "market": "totals",
+    "comparisonClass": "MLB_FULL_GAME_EXTRA_INNINGS_NORMAL_COMPLETION",
+    "sourceUrl": "https://thescorebethelp.zendesk.com/hc/en-us/articles/41414689578509-House-Rules-Maryland",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "hockey_na",
+    "book": "fanatics",
+    "market": "h2h",
+    "comparisonClass": "HOCKEY_NA_FULL_GAME_OT_SO_NORMAL_COMPLETION",
+    "sourceUrl": "https://sportsbook.fanatics.com/legal/md/house-rules",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "hockey_na",
+    "book": "fanatics",
+    "market": "spreads",
+    "comparisonClass": "HOCKEY_NA_FULL_GAME_OT_SO_NORMAL_COMPLETION",
+    "sourceUrl": "https://sportsbook.fanatics.com/legal/md/house-rules",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "hockey_na",
+    "book": "fanatics",
+    "market": "totals",
+    "comparisonClass": "HOCKEY_NA_FULL_GAME_OT_SO_NORMAL_COMPLETION",
+    "sourceUrl": "https://sportsbook.fanatics.com/legal/md/house-rules",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "hockey_na",
+    "book": "fanduel",
+    "market": "h2h",
+    "comparisonClass": "HOCKEY_NA_FULL_GAME_OT_SO_NORMAL_COMPLETION",
+    "sourceUrl": "https://policies.fanduel.com/SB/MD/2026-10-29T12-02-28.html",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "hockey_na",
+    "book": "fanduel",
+    "market": "spreads",
+    "comparisonClass": "HOCKEY_NA_FULL_GAME_OT_SO_NORMAL_COMPLETION",
+    "sourceUrl": "https://policies.fanduel.com/SB/MD/2026-10-29T12-02-28.html",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "hockey_na",
+    "book": "fanduel",
+    "market": "totals",
+    "comparisonClass": "HOCKEY_NA_FULL_GAME_OT_SO_NORMAL_COMPLETION",
+    "sourceUrl": "https://policies.fanduel.com/SB/MD/2026-10-29T12-02-28.html",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "hockey_na",
+    "book": "espnbet",
+    "market": "h2h",
+    "comparisonClass": "HOCKEY_NA_FULL_GAME_OT_SO_NORMAL_COMPLETION",
+    "sourceUrl": "https://thescorebethelp.zendesk.com/hc/en-us/articles/41414689578509-House-Rules-Maryland",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "hockey_na",
+    "book": "espnbet",
+    "market": "spreads",
+    "comparisonClass": "HOCKEY_NA_FULL_GAME_OT_SO_NORMAL_COMPLETION",
+    "sourceUrl": "https://thescorebethelp.zendesk.com/hc/en-us/articles/41414689578509-House-Rules-Maryland",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "hockey_na",
+    "book": "espnbet",
+    "market": "totals",
+    "comparisonClass": "HOCKEY_NA_FULL_GAME_OT_SO_NORMAL_COMPLETION",
+    "sourceUrl": "https://thescorebethelp.zendesk.com/hc/en-us/articles/41414689578509-House-Rules-Maryland",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "soccer",
+    "book": "fanatics",
+    "market": "h2h",
+    "comparisonClass": "SOCCER_REGULATION_90_STOPPAGE_NORMAL_COMPLETION",
+    "sourceUrl": "https://sportsbook.fanatics.com/legal/md/house-rules",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "soccer",
+    "book": "fanatics",
+    "market": "spreads",
+    "comparisonClass": "SOCCER_REGULATION_90_STOPPAGE_NORMAL_COMPLETION",
+    "sourceUrl": "https://sportsbook.fanatics.com/legal/md/house-rules",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "soccer",
+    "book": "fanatics",
+    "market": "totals",
+    "comparisonClass": "SOCCER_REGULATION_90_STOPPAGE_NORMAL_COMPLETION",
+    "sourceUrl": "https://sportsbook.fanatics.com/legal/md/house-rules",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "soccer",
+    "book": "fanduel",
+    "market": "h2h",
+    "comparisonClass": "SOCCER_REGULATION_90_STOPPAGE_NORMAL_COMPLETION",
+    "sourceUrl": "https://policies.fanduel.com/SB/MD/2026-10-29T12-02-28.html",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "soccer",
+    "book": "fanduel",
+    "market": "spreads",
+    "comparisonClass": "SOCCER_REGULATION_90_STOPPAGE_NORMAL_COMPLETION",
+    "sourceUrl": "https://policies.fanduel.com/SB/MD/2026-10-29T12-02-28.html",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "soccer",
+    "book": "fanduel",
+    "market": "totals",
+    "comparisonClass": "SOCCER_REGULATION_90_STOPPAGE_NORMAL_COMPLETION",
+    "sourceUrl": "https://policies.fanduel.com/SB/MD/2026-10-29T12-02-28.html",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "soccer",
+    "book": "espnbet",
+    "market": "h2h",
+    "comparisonClass": "SOCCER_REGULATION_90_STOPPAGE_NORMAL_COMPLETION",
+    "sourceUrl": "https://thescorebethelp.zendesk.com/hc/en-us/articles/41414689578509-House-Rules-Maryland",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "soccer",
+    "book": "espnbet",
+    "market": "spreads",
+    "comparisonClass": "SOCCER_REGULATION_90_STOPPAGE_NORMAL_COMPLETION",
+    "sourceUrl": "https://thescorebethelp.zendesk.com/hc/en-us/articles/41414689578509-House-Rules-Maryland",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "soccer",
+    "book": "espnbet",
+    "market": "totals",
+    "comparisonClass": "SOCCER_REGULATION_90_STOPPAGE_NORMAL_COMPLETION",
+    "sourceUrl": "https://thescorebethelp.zendesk.com/hc/en-us/articles/41414689578509-House-Rules-Maryland",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "tennis",
+    "book": "fanatics",
+    "market": "h2h",
+    "comparisonClass": "TENNIS_FULL_MATCH_NORMAL_COMPLETION",
+    "sourceUrl": "https://sportsbook.fanatics.com/legal/md/house-rules",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "tennis",
+    "book": "fanduel",
+    "market": "h2h",
+    "comparisonClass": "TENNIS_FULL_MATCH_NORMAL_COMPLETION",
+    "sourceUrl": "https://policies.fanduel.com/SB/MD/2026-10-29T12-02-28.html",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "tennis",
+    "book": "espnbet",
+    "market": "h2h",
+    "comparisonClass": "TENNIS_FULL_MATCH_NORMAL_COMPLETION",
+    "sourceUrl": "https://thescorebethelp.zendesk.com/hc/en-us/articles/41414689578509-House-Rules-Maryland",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "combat",
+    "book": "fanatics",
+    "market": "h2h",
+    "comparisonClass": "COMBAT_FIGHT_WINNER_NORMAL_COMPLETION",
+    "sourceUrl": "https://sportsbook.fanatics.com/legal/md/house-rules",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "combat",
+    "book": "fanduel",
+    "market": "h2h",
+    "comparisonClass": "COMBAT_FIGHT_WINNER_NORMAL_COMPLETION",
+    "sourceUrl": "https://policies.fanduel.com/SB/MD/2026-10-29T12-02-28.html",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "combat",
+    "book": "espnbet",
+    "market": "h2h",
+    "comparisonClass": "COMBAT_FIGHT_WINNER_NORMAL_COMPLETION",
+    "sourceUrl": "https://thescorebethelp.zendesk.com/hc/en-us/articles/41414689578509-House-Rules-Maryland",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "handball",
+    "book": "fanatics",
+    "market": "h2h",
+    "comparisonClass": "HANDBALL_REGULATION_60_NORMAL_COMPLETION",
+    "sourceUrl": "https://sportsbook.fanatics.com/legal/md/house-rules",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "handball",
+    "book": "fanatics",
+    "market": "spreads",
+    "comparisonClass": "HANDBALL_REGULATION_60_NORMAL_COMPLETION",
+    "sourceUrl": "https://sportsbook.fanatics.com/legal/md/house-rules",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "handball",
+    "book": "fanatics",
+    "market": "totals",
+    "comparisonClass": "HANDBALL_REGULATION_60_NORMAL_COMPLETION",
+    "sourceUrl": "https://sportsbook.fanatics.com/legal/md/house-rules",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "handball",
+    "book": "fanduel",
+    "market": "h2h",
+    "comparisonClass": "HANDBALL_REGULATION_60_NORMAL_COMPLETION",
+    "sourceUrl": "https://policies.fanduel.com/SB/MD/2026-10-29T12-02-28.html",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "handball",
+    "book": "fanduel",
+    "market": "spreads",
+    "comparisonClass": "HANDBALL_REGULATION_60_NORMAL_COMPLETION",
+    "sourceUrl": "https://policies.fanduel.com/SB/MD/2026-10-29T12-02-28.html",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "handball",
+    "book": "fanduel",
+    "market": "totals",
+    "comparisonClass": "HANDBALL_REGULATION_60_NORMAL_COMPLETION",
+    "sourceUrl": "https://policies.fanduel.com/SB/MD/2026-10-29T12-02-28.html",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "handball",
+    "book": "espnbet",
+    "market": "h2h",
+    "comparisonClass": "HANDBALL_REGULATION_60_NORMAL_COMPLETION",
+    "sourceUrl": "https://thescorebethelp.zendesk.com/hc/en-us/articles/41414689578509-House-Rules-Maryland",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "handball",
+    "book": "espnbet",
+    "market": "spreads",
+    "comparisonClass": "HANDBALL_REGULATION_60_NORMAL_COMPLETION",
+    "sourceUrl": "https://thescorebethelp.zendesk.com/hc/en-us/articles/41414689578509-House-Rules-Maryland",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "handball",
+    "book": "espnbet",
+    "market": "totals",
+    "comparisonClass": "HANDBALL_REGULATION_60_NORMAL_COMPLETION",
+    "sourceUrl": "https://thescorebethelp.zendesk.com/hc/en-us/articles/41414689578509-House-Rules-Maryland",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "rugby",
+    "book": "fanatics",
+    "market": "spreads",
+    "comparisonClass": "RUGBY_REGULATION_NORMAL_COMPLETION",
+    "sourceUrl": "https://sportsbook.fanatics.com/legal/md/house-rules",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "rugby",
+    "book": "fanduel",
+    "market": "spreads",
+    "comparisonClass": "RUGBY_REGULATION_NORMAL_COMPLETION",
+    "sourceUrl": "https://policies.fanduel.com/SB/MD/2026-10-29T12-02-28.html",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  },
+  {
+    "family": "rugby",
+    "book": "espnbet",
+    "market": "spreads",
+    "comparisonClass": "RUGBY_REGULATION_NORMAL_COMPLETION",
+    "sourceUrl": "https://thescorebethelp.zendesk.com/hc/en-us/articles/41414689578509-House-Rules-Maryland",
+    "reviewedAt": "2026-12-21T21:31:44.742Z",
+    "expiresAt": "2026-12-28T21:31:44.748Z",
+    "scope": "Normally completed full-game/match directional comparison only. Exact selections and thresholds required. Exceptional action/void, withdrawal, player availability, executable price/value and final approval remain separate. Family routing and product exclusions are enforced in market-comparison-scope.ts."
+  }
+]

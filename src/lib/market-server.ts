@@ -31,6 +31,8 @@ export async function getMarketData(sportKey='all',market:import('./markets').Ma
   const active=catalog.filter(item=>item.active&&item.group!=='Politics');
   if(sportKey==='soccer')sportKey=active.find(item=>item.key==='soccer_epl')?.key||active.find(item=>item.group==='Soccer'&&!item.has_outrights)?.key||'soccer_unavailable';
   if(sportKey==='golf')sportKey=active.find(item=>item.group==='Golf'&&item.has_outrights)?.key||'golf_unavailable';
+  const aliases:Record<string,string>={cricket:'cricket_',basketball:'basketball_',icehockey:'icehockey_',aussierules:'aussierules_',handball:'handball_',rugby:'rugby'};
+  if(aliases[sportKey])sportKey=active.find(item=>item.key.startsWith(aliases[sportKey])&&!item.has_outrights)?.key||sportKey+'_unavailable';
   if(sportKey==='tennis')sportKey=active.find(item=>item.group==='Tennis'&&!item.has_outrights)?.key||'tennis_unavailable';
   if(sportKey!=='all'&&!active.some(item=>item.key===sportKey))throw new ProviderError('The Odds API','SPORT_UNAVAILABLE','This league is not active in the provider catalog.',404);
   const selected=sportKey==='all'?active:active.filter(item=>item.key===sportKey);
@@ -57,7 +59,7 @@ export async function getMarketData(sportKey='all',market:import('./markets').Ma
   }
   // Keep the complete live catalog for controls, while only the requested league consumes odds credits.
   if(sportKey!=='all')for(const item of active.filter(item=>item.key!==sportKey)){
-   const cached=feeds.get(item.key);
+   const cached=feeds.get(item.key+':'+(item.has_outrights?'outrights':market));
    base.sports.push(cached&&cached.expires>Date.now()?cached.feed:{key:item.key,title:item.title,group:item.group,description:item.description,hasOutrights:item.has_outrights,fetchedAt:null,error:null,events:[]});
   }
  }catch(error){base.refreshError=error instanceof Error?error.message:'Market provider unavailable.';}
