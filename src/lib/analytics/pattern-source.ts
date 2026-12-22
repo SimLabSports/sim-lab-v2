@@ -11,6 +11,6 @@ export async function storedPatternInput(event:MarketEvent){
  try{const result=await database().query<{record:ResearchInput}>('SELECT record FROM analytics_v2_provider_cache WHERE key=$1 AND expires_at>clock_timestamp()',[cacheKey(event)]);return result.rows[0]?.record??null;}catch{return null;}
 }
 export async function researchPatternInput(event:MarketEvent,verifiedInput?:ResearchInput){
- const existing=await storedPatternInput(event);if(existing)return existing;const key=cacheKey(event),task=pending.get(key);if(task)return task;
- const work=(async()=>{const input=await enrichBettingProsHistory(event,verifiedInput??await getStatistics(event));await database().query(`INSERT INTO analytics_v2_provider_cache(key,provider,expires_at,record) VALUES($1,'PRA verified team history',clock_timestamp()+interval '5 minutes',$2) ON CONFLICT(key) DO UPDATE SET expires_at=EXCLUDED.expires_at,record=EXCLUDED.record`,[key,JSON.stringify(input)]);return input;})();pending.set(key,work);try{return await work;}finally{pending.delete(key);}
+ const existing=await storedPatternInput(event);if(existing&&!verifiedInput)return existing;const key=cacheKey(event),job=key+(verifiedInput?':'+verifiedInput.retrievedAt:''),task=pending.get(job);if(task)return task;
+ const work=(async()=>{const input=await enrichBettingProsHistory(event,verifiedInput??await getStatistics(event));await database().query(`INSERT INTO analytics_v2_provider_cache(key,provider,expires_at,record) VALUES($1,'PRA verified team history',clock_timestamp()+interval '5 minutes',$2) ON CONFLICT(key) DO UPDATE SET expires_at=EXCLUDED.expires_at,record=EXCLUDED.record`,[key,JSON.stringify(input)]);return input;})();pending.set(job,work);try{return await work;}finally{pending.delete(job);}
 }
